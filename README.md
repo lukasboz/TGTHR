@@ -20,10 +20,10 @@ Use Flutter **3.50.1** (Dart 3.14) and Python 3. For Android, install Java 21 an
 
 ```sh
 bash scripts/flutter.sh pub get
-bash scripts/flutter.sh run -d web-server --web-hostname 0.0.0.0 --web-port 4173
+bash scripts/flutter.sh run -d web-server
 ```
 
-Open http://127.0.0.1:4173. Manual preferences, the sample group and local plans work from a clean clone without Firebase credentials. Use the hosted app for Firebase AI and shared plans, or configure your own Firebase project using the instructions below.
+Open the URL printed by Flutter. Manual preferences, the sample group and local plans work from a clean clone without Firebase credentials. Use the hosted app for Firebase AI and shared plans, or configure your own Firebase project using the instructions below.
 
 ```sh
 bash scripts/flutter.sh analyze
@@ -35,7 +35,7 @@ bash scripts/flutter.sh build apk --debug --target-platform android-arm64
 
 Run `npm ci` and `npm run test:rules` with Java 21 to exercise Firestore authorization in the emulator. Run `node --test tests/web-cache.test.mjs` for the web caching checks.
 
-The web build is packaged in `dist/`, retaining the existing Firebase Hosting target. The APK is `app/build/app/outputs/flutter-apk/app-debug.apk`. Root `npm run dev`, `build`, `check`, `test` and `build:android` invoke these Flutter workflows. `npm run preview` serves a packaged build on port 4173.
+The web build is packaged in `dist/`, retaining the existing Firebase Hosting target. The APK is `app/build/app/outputs/flutter-apk/app-debug.apk`. Root `npm run dev`, `build`, `check`, `test` and `build:android` invoke these Flutter workflows. `npm run preview` serves the packaged build.
 
 ## What is implemented
 
@@ -78,7 +78,7 @@ See [current status](docs/STATUS.md) and [platform setup](docs/PLATFORMS.md).
 
 To run against your own backend, register your Firebase apps, enable anonymous Auth (and email/password for account features), provision Firestore and Firebase AI Logic with the Gemini Developer API, and register your web domain and apps with App Check. The repo includes Firestore rules, indexes and Remote Config defaults. For a project you can administer with all three app registrations, sign in to the Firebase CLI and use `node scripts/fetch-firebase-configs.mjs --project YOUR_PROJECT_ID --ios-bundle-id SIGNED_ID` to fetch their public SDK configs. Set `appCheckSiteKey` in the generated web config to your web registration’s reCAPTCHA Enterprise site key. See [Flutter configuration and migration](docs/FLUTTER.md#existing-firebase-project).
 
-App Check’s production web key excludes localhost. Live AI on localhost needs a properly registered debug provider or a permitted HTTPS domain. Native debug App Check tokens must be registered privately. Never commit tokens or service-account credentials. No deployment or Firebase project changes are performed by the build.
+Use an approved HTTPS domain for live web AI with production App Check. Development builds that require live services can use a registered debug provider. Keep App Check debug tokens and service-account credentials private.
 
 ## iPhone from Linux
 

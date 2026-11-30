@@ -6,12 +6,12 @@ From the repository root:
 
 ```sh
 bash scripts/flutter.sh pub get
-bash scripts/flutter.sh run -d web-server --web-port 4173
+bash scripts/flutter.sh run -d web-server
 bash scripts/flutter.sh test
 bash scripts/flutter.sh analyze
 bash scripts/flutter.sh build apk --debug --target-platform android-arm64
 ```
 
-Use the wrapper to synchronize shared assets and public Firebase client configuration. A clean clone supports manual and sample planning. The deployed app has the Firebase services needed to try device AI, cloud drafts and live collaboration. [Build commands and configuration](../README.md) · [Native setup](../docs/PLATFORMS.md)
+Open the URL printed by Flutter. The wrapper synchronizes shared assets and public Firebase client configuration. A clean clone supports manual and sample planning. The deployed app has the Firebase services needed to try device AI, cloud drafts and live collaboration. [Build commands and configuration](../README.md) · [Native setup](../docs/PLATFORMS.md)
 
 The [Chrome bridge](web/firebase-local-ai.js) invokes Firebase device AI. The [cloud service](lib/firebase_service.dart) calls Firebase AI Logic after explicit consent and records the model that answered. The [preferences editor](lib/dialogs.dart) opens generated drafts for review before any save or share.

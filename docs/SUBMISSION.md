@@ -11,13 +11,25 @@
 
 The finished demo should show the app working in Chrome, run for at most three minutes, and use English narration or subtitles. If you submit as a team, add every member to the Devpost project. The event lists November 30, 2026 at 2 p.m. Pacific (5 p.m. Eastern) as the deadline. [Official rules](https://firebasehybridaihackathon.devpost.com/rules)
 
-## Project description
+## About the project
 
-Making plans with friends gets harder when everyone has different budgets, travel limits, schedules, and interests. TGTHR helps a group find an activity everyone can actually join. Each person writes a note or fills in a preference card, checks what it says, and chooses what to share. TGTHR filters out activities that miss a hard limit and ranks the remaining options for the group. A host proposes an option, each person votes, and the group can export the confirmed plan to a calendar.
+### Inspiration
 
-Firebase AI Logic uses Chrome’s Gemini Nano to turn notes into editable cards on the device. The app requests device-only inference and checks where the response was generated. When a person explicitly chooses cloud AI, Firebase AI Logic can draft a card from their note or explain an eligible shortlist from approved cards and activity data. The planner enforces the same constraints regardless of what the model says. The Privacy screen lists receipts identifying the inference path and model.
+A group chat can have ten suggestions for Saturday and still leave everyone wondering what they’re doing. One friend has a $20 budget, another needs somewhere quiet, and someone else has to be home by six. We built TGTHR to turn those details into a shortlist the whole group can actually choose from.
 
-TGTHR is built with Flutter for web, Android and iOS. Firebase Authentication gives participants separate guest identities, Firestore syncs shared plans and votes, App Check protects cloud AI requests, Remote Config selects the cloud models, and Firebase Hosting serves the live web app.
+### How we built it
+
+We built a shared Flutter app for web, Android and iOS. On supported desktop Chrome, Firebase AI Logic uses Gemini Nano to turn a private note into an editable preference card on the device. Each person reviews the card and chooses what to share. With explicit approval, Firebase AI Logic can also draft a card in the cloud or explain the shortlist using approved cards and activity details. The Privacy screen shows which inference path and model answered.
+
+Firebase Authentication gives each participant a guest identity, and Firestore syncs invitations, shared cards and votes. App Check protects cloud AI requests, Remote Config selects the cloud models, and Firebase Hosting serves the web app. The host proposes an eligible activity, everyone votes on that proposal, and the confirmed plan can be exported to a calendar.
+
+### What we learned
+
+A high average score can hide the fact that one person can’t go. We made the planner check everyone’s hard limits before ranking activities, then compare the remaining choices by how well they work for the person with the lowest fit. Draft review made another lesson obvious. People need to see what the model understood before they can decide whether to share it.
+
+### Challenges we faced
+
+Browser support, model downloads and cloud response times all affected when a draft would appear. We added a device setup step, a fallback for temporary cloud failures and a retry that keeps the note. Early drafts quietly updated the form, so we gave the result its own review window with clear edit and save actions. We also gave each web release its own asset URLs after browsers kept loading stale code. Those fixes made the walkthrough easier to follow from the first note through the final vote.
 
 ## What we built during the submission period
 
