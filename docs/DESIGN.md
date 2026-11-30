@@ -1,8 +1,10 @@
 # Visual direction and sources
 
-The shared Flutter UI follows [Yumi’s web dashboard](https://www.aarushagarwal.dev/projects/Yumi): pale-blue canvas, translucent sidebar, ice-blue glass orb, photo orbit, participant bubbles and floating composer. The user selected the web dashboard as the reference for all platforms. Original Yumi code, branding and demo assets are not bundled.
+The shared Flutter UI takes its identity from the user-supplied TGTHR bird logo. White and pale lavender surfaces frame navy text, violet primary controls, navy/violet/magenta navigation gradients, cyan and pink accents, and green confirmation states. Participant bubbles use the feather palette. The bird replaces the old orb-only identity in the header and centre of the photo orbit.
 
-The palette follows [the selected Coolors colours](https://coolors.co/001b2e-6279b8-c1dff0): navy `#001B2E` for primary text and buttons, periwinkle `#6279B8` for accents, and ice blue `#C1DFF0` for the orb, borders and supporting surfaces. Backgrounds use lighter blue tints. Small text uses darker navy-derived shades for contrast.
+The complete supplied logo and black wordmark are preserved for Android/iOS/PWA icons. A transparent bird variant prepared with the built-in imagegen tool is used within the interface. Source assets and the exact extraction prompt are in `web/assets/brand/README.md`; `scripts/render-icons.py` deterministically resizes the original into all install and launch assets. The photo-orbit composition and floating composer retain the project's earlier layout inspiration from Yumi's dashboard.
+
+Primary text, secondary text, muted labels and white navigation text were checked against their backgrounds; the measured ratios for the selected critical pairs are at least 4.5:1. Bright cyan and pink remain decorative rather than white-text button backgrounds.
 
 `app/lib/design.dart`, `orbit.dart`, `screens.dart` and `dialogs.dart` implement one interface. All targets use Inter, bundled Material icons, identical imagery and a fixed shared control theme. Glass is painted by Flutter; the app does not substitute iOS Liquid Glass, Android native forms or CSS controls. At equal logical viewport, text scale, data and animation state, these widgets share a visual baseline.
 
@@ -22,4 +24,4 @@ Activity photos are downloaded and bundled locally. They illustrate categories, 
 | `food.jpg` | [Unsplash dining photograph](https://images.unsplash.com/photo-1414235077428-338989a2e8c0) |
 | `market.jpg` | [Toronto waterfront panorama](https://unsplash.com/es/fotos/foto-de-paisaje-de-la-ciudad-MI0lyrjy1IA) |
 
-The photographs are provided under the [Unsplash License](https://unsplash.com/license), independently of the MIT license covering TGTHR’s original code. All app icons are generated from the repository’s own geometric mark.
+The photographs are provided under the [Unsplash License](https://unsplash.com/license), independently of the MIT license covering TGTHR’s original code. App icons use the supplied TGTHR logo.

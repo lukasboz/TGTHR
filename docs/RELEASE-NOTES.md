@@ -1,3 +1,12 @@
+TGTHR 0.4.3 (build 8)
+
+- Redesigned the shared interface around the supplied bird logo: navy, violet, magenta, cyan, teal and green on white/lavender surfaces.
+- Added the bird to the app header and home hero, vivid gradient navigation and green confirmation cards.
+- Replaced all app, PWA and launch icons with the original full logo and wordmark.
+- Reviewed phone/desktop screenshots and text contrast. Accounts, plans and app identities are preserved.
+
+Previous release notes follow.
+
 TGTHR 0.4.2 (build 7)
 
 - Renamed the app to TGTHR across the interface, native labels, web install metadata, invitations, notifications and exports.

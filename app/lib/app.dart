@@ -303,7 +303,7 @@ class _MeetShellState extends State<MeetShell> {
       gradient: const LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [MH.accentSoft, MH.canvas],
+        colors: [MH.surface, MH.accentSoft, MH.cyanSoft],
       ),
       border: Border(right: BorderSide(color: MH.border.withValues(alpha: .5))),
     ),
@@ -335,9 +335,9 @@ class _MeetShellState extends State<MeetShell> {
                           height: 45,
                           padding: const EdgeInsets.symmetric(horizontal: 13),
                           decoration: BoxDecoration(
-                            color: widget.store.tab == id
-                                ? MH.accentSoft.withValues(alpha: .8)
-                                : Colors.transparent,
+                            gradient: widget.store.tab == id
+                                ? MH.brandGradient
+                                : null,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
@@ -346,7 +346,7 @@ class _MeetShellState extends State<MeetShell> {
                                 icon,
                                 size: 18,
                                 color: widget.store.tab == id
-                                    ? MH.accent
+                                    ? Colors.white
                                     : MH.secondary,
                               ),
                               const SizedBox(width: 12),
@@ -360,7 +360,7 @@ class _MeetShellState extends State<MeetShell> {
                                       ? FontWeight.w500
                                       : FontWeight.w400,
                                   color: widget.store.tab == id
-                                      ? MH.ink
+                                      ? Colors.white
                                       : MH.secondary,
                                 ),
                               ),
@@ -379,7 +379,7 @@ class _MeetShellState extends State<MeetShell> {
           height: 32,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: MH.accentSoft.withValues(alpha: .65),
+            color: MH.magentaSoft,
           ),
           child: const Icon(
             Icons.favorite_border_rounded,
@@ -433,9 +433,7 @@ class _MeetShellState extends State<MeetShell> {
                           ) *
                           32,
                   decoration: BoxDecoration(
-                    color: _mobileSelected(id)
-                        ? MH.accentSoft.withValues(alpha: .7)
-                        : Colors.transparent,
+                    gradient: _mobileSelected(id) ? MH.brandGradient : null,
                     borderRadius: BorderRadius.circular(19),
                   ),
                   child: Column(
@@ -444,7 +442,9 @@ class _MeetShellState extends State<MeetShell> {
                       Icon(
                         icon,
                         size: 18,
-                        color: _mobileSelected(id) ? MH.accent : MH.secondary,
+                        color: _mobileSelected(id)
+                            ? Colors.white
+                            : MH.secondary,
                       ),
                       const SizedBox(height: 5),
                       Text(
@@ -453,7 +453,9 @@ class _MeetShellState extends State<MeetShell> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 9,
-                          color: _mobileSelected(id) ? MH.ink : MH.secondary,
+                          color: _mobileSelected(id)
+                              ? Colors.white
+                              : MH.secondary,
                         ),
                       ),
                     ],

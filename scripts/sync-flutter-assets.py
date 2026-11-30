@@ -9,7 +9,7 @@ import urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 assets = ROOT / 'app/assets'
 for source, target in [('shared', 'shared'), ('web/assets/activities', 'activities'),
-                       ('web/assets/fonts', 'fonts')]:
+                       ('web/assets/fonts', 'fonts'), ('web/assets/brand', 'brand')]:
     shutil.copytree(ROOT / source, assets / target, dirs_exist_ok=True)
 
 tokens = json.loads((ROOT / 'shared/design-tokens.json').read_text())

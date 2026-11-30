@@ -27,10 +27,10 @@ class PersonAvatar extends StatelessWidget {
   final int index;
   final double size;
   static final colors = [
-    MH.orb,
-    Color.lerp(MH.accent, MH.surface, .75)!,
-    Color.lerp(MH.orb, MH.surface, .5)!,
-    Color.lerp(MH.accent, MH.orb, .7)!,
+    MH.accentSoft,
+    MH.magentaSoft,
+    MH.cyanSoft,
+    MH.successSoft,
   ];
   @override
   Widget build(BuildContext context) => Container(
@@ -54,7 +54,7 @@ class PersonAvatar extends StatelessWidget {
       style: TextStyle(
         fontSize: size * .27,
         fontWeight: FontWeight.w600,
-        color: MH.secondary,
+        color: MH.ink,
       ),
     ),
   );
@@ -136,77 +136,24 @@ class _GlassOrbState extends State<GlassOrb>
 class _OrbPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final rect = Offset.zero & size, c = rect.center, r = size.width / 2;
+    final rect = Offset.zero & size;
+    final centre = rect.center, radius = size.width / 2;
     canvas.drawCircle(
-      c,
-      r,
+      centre,
+      radius,
       Paint()
-        ..shader = RadialGradient(
-          center: Alignment(-.45, -.55),
-          radius: 1.1,
-          colors: [
-            Colors.white.withValues(alpha: .95),
-            MH.orb.withValues(alpha: .8),
-            MH.accent.withValues(alpha: .38),
-          ],
+        ..shader = const SweepGradient(
+          colors: [MH.navy, MH.accent, MH.pink, MH.cyan, MH.teal, MH.navy],
         ).createShader(rect),
     );
+    canvas.drawCircle(centre, radius - 2.5, Paint()..color = MH.surface);
     canvas.drawCircle(
-      c,
-      r - .6,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1
-        ..color = Colors.white.withValues(alpha: .7),
-    );
-    canvas.save();
-    canvas.translate(c.dx, c.dy);
-    canvas.rotate(-math.pi / 6);
-    canvas.translate(-c.dx, -c.dy);
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: c.translate(0, -r * .04),
-        width: r * 1.65,
-        height: r * 1.72,
-      ),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = .8
-        ..shader = SweepGradient(
-          colors: [
-            Colors.white.withValues(alpha: .65),
-            Colors.white.withValues(alpha: .02),
-            MH.accent.withValues(alpha: .4),
-            Colors.white.withValues(alpha: .65),
-          ],
-        ).createShader(rect),
-    );
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: c.translate(-r * .02, -r * .06),
-        width: r * 1.15,
-        height: r * 1.5,
-      ),
+      centre,
+      radius - 7,
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = .7
-        ..color = Colors.white.withValues(alpha: .35),
-    );
-    canvas.restore();
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(size.width * .33, size.height * .23),
-        width: r * .75,
-        height: r * .2,
-      ),
-      Paint()
-        ..color = Colors.white.withValues(alpha: .8)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
-    );
-    canvas.drawCircle(
-      Offset(size.width * .26, size.height * .22),
-      1.6,
-      Paint()..color = Colors.white,
+        ..color = MH.border.withValues(alpha: .6),
     );
   }
 
@@ -315,7 +262,7 @@ class ActivityOrbit extends StatelessWidget {
               ),
             ),
           ),
-          // The caption sits inside the orb, where nothing can crowd it.
+          // The bird and caption stay within the same collision-safe centre.
           Positioned(
             left: centre.dx - orbSize / 2,
             top: centre.dy - orbSize / 2,
@@ -323,28 +270,32 @@ class ActivityOrbit extends StatelessWidget {
             height: orbSize,
             child: IgnorePointer(
               child: ExcludeSemantics(
-                child: Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(orbSize * .1),
-                    // Decorative and repeated elsewhere, so it may cap
-                    // scaling rather than break words inside a small orb.
-                    child: Text(
-                      caption,
-                      textAlign: TextAlign.center,
-                      maxLines: 3,
-                      textScaler: MediaQuery.textScalerOf(context)
-                          .clamp(maxScaleFactor: 1.15),
-                      style: TextStyle(
-                        fontSize: orbSize < 76
-                            ? 8
-                            : orbSize < 90
-                            ? 9
-                            : 10.5,
-                        height: 1.25,
-                        fontWeight: FontWeight.w500,
-                        color: MH.secondary,
+                child: Padding(
+                  padding: EdgeInsets.all(orbSize * .12),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Image.asset(
+                          'assets/brand/tgthr-bird.png',
+                          fit: BoxFit.contain,
+                          excludeFromSemantics: true,
+                        ),
                       ),
-                    ),
+                      const SizedBox(height: 3),
+                      Text(
+                        caption,
+                        textAlign: TextAlign.center,
+                        maxLines: 3,
+                        textScaler: MediaQuery.textScalerOf(context)
+                            .clamp(maxScaleFactor: 1.15),
+                        style: TextStyle(
+                          fontSize: orbSize < 76 ? 7.5 : 9,
+                          height: 1.1,
+                          fontWeight: FontWeight.w500,
+                          color: MH.ink,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),

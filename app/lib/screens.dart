@@ -63,7 +63,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: compact ? 23 : 28,
-                        fontWeight: FontWeight.w500,
+                        fontWeight: FontWeight.w600,
                         letterSpacing: -1.1,
                         color: MH.ink,
                       ),
@@ -1014,13 +1014,16 @@ class VotingPanel extends StatelessWidget {
     final activities = proposalActivities(room, store.planner.catalogFor(room));
     final totalCost = activities.fold<int>(0, (sum, a) => sum + a.cost);
     return GlassSurface(
-      color: MH.accentSoft.withValues(alpha: .55),
+      color: room.status == 'confirmed'
+          ? MH.successSoft
+          : MH.accentSoft.withValues(alpha: .55),
       padding: const EdgeInsets.all(22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Eyebrow(
             room.status == 'confirmed' ? 'It’s a plan' : 'A plan on the table',
+            color: room.status == 'confirmed' ? MH.green : MH.accent,
           ),
           const SizedBox(height: 12),
           Text(

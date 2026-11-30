@@ -3,8 +3,8 @@
   "short_name": "TGTHR",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#f3f8fc",
-  "theme_color": "#f3f8fc",
+  "background_color": "#f9f7ff",
+  "theme_color": "#f9f7ff",
   "description": "Good plans, together. Find an activity your whole group can get behind.",
   "prefer_related_applications": false,
   "icons": [

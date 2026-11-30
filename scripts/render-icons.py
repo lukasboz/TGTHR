@@ -1,46 +1,40 @@
-"""Render the repository's geometric mark into PNG app icons (Pillow)."""
+"""Resize the supplied TGTHR logo into every platform's icon and launch asset."""
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageOps
+import base64
 import json
 
-root=Path(__file__).resolve().parents[1]
-colors=json.loads((root/"shared/design-tokens.json").read_text())["colors"]
+root = Path(__file__).resolve().parents[1]
+source = root / 'web/assets/brand/tgthr-logo.jpg'
+# Preserve the supplied bird, colours and wordmark exactly. This is a normal
+# build-time resize, with white padding to keep wing tips inside launcher masks.
+image = Image.new('RGB', (2048, 2048), 'white')
+logo = ImageOps.contain(Image.open(source).convert('RGB'), (1840, 1840), Image.Resampling.LANCZOS)
+image.paste(logo, ((2048 - logo.width) // 2, (2048 - logo.height) // 2))
 
-SCALE = 2048 / 192
-image = Image.new("RGB", (2048, 2048), colors["orb"])
-draw = ImageDraw.Draw(image)
-colour = colors["ink"]
-width = round(10 * SCALE)
+def save(path, size):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.resize((size, size), Image.Resampling.LANCZOS).save(path)
 
-def stroke(points):
-    points = [(round(x*SCALE), round(y*SCALE)) for x,y in points]
-    draw.line(points, fill=colour, width=width, joint="curve")
-    radius = width/2
-    for x,y in [points[0], points[-1]]:
-        draw.ellipse((x-radius,y-radius,x+radius,y+radius),fill=colour)
-
-def curve(p0,p1,p2,p3):
-    result=[]
-    for i in range(65):
-        t=i/64; u=1-t
-        result.append((u**3*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t**3*p3[0],u**3*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t**3*p3[1]))
-    return result
-
-# A crisp T monogram, shared by every TGTHR install surface.
-stroke([(54,60),(138,60)])
-stroke([(96,60),(96,140)])
-for size in (192,512):
-    image.resize((size,size),Image.Resampling.LANCZOS).save(root/f"web/assets/icon-{size}.png")
-image.resize((1024,1024),Image.Resampling.LANCZOS).save(root/"native/ios/Resources/AppIcon.png")
-flutter=root/"app"
-if flutter.exists():
-    icons=flutter/"ios/Runner/Assets.xcassets/AppIcon.appiconset"
-    for entry in json.loads((icons/"Contents.json").read_text())["images"]:
-        size=round(float(entry["size"].split("x")[0])*float(entry["scale"].rstrip("x")))
-        image.resize((size,size),Image.Resampling.LANCZOS).save(icons/entry["filename"])
-    for density,size in [("mdpi",48),("hdpi",72),("xhdpi",96),("xxhdpi",144),("xxxhdpi",192)]:
-        image.resize((size,size),Image.Resampling.LANCZOS).save(flutter/f"android/app/src/main/res/mipmap-{density}/ic_launcher.png")
-    for name,size in [("Icon-192.png",192),("Icon-maskable-192.png",192),("Icon-512.png",512),("Icon-maskable-512.png",512)]:
-        image.resize((size,size),Image.Resampling.LANCZOS).save(flutter/"web/icons"/name)
-    image.resize((192,192),Image.Resampling.LANCZOS).save(flutter/"web/favicon.png")
-print("Rendered the shared geometric app mark for web, Flutter Android/iOS and the legacy iOS package.")
+for size in (192, 512):
+    save(root / f'web/assets/icon-{size}.png', size)
+encoded = base64.b64encode(source.read_bytes()).decode()
+(root / 'web/assets/mark.svg').write_text(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 740" role="img" aria-label="TGTHR">'
+    '<rect width="740" height="740" fill="white"/>'
+    f'<image x="37" y="37" width="666" height="666" href="data:image/jpeg;base64,{encoded}"/></svg>\n')
+save(root / 'native/ios/Resources/AppIcon.png', 1024)
+save(root / 'native/android/app/src/main/res/drawable-nodpi/tgthr_logo.png', 512)
+flutter = root / 'app'
+icons = flutter / 'ios/Runner/Assets.xcassets/AppIcon.appiconset'
+for entry in json.loads((icons / 'Contents.json').read_text())['images']:
+    size = round(float(entry['size'].split('x')[0]) * float(entry['scale'].rstrip('x')))
+    save(icons / entry['filename'], size)
+for density, size in [('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('xxxhdpi', 192)]:
+    save(flutter / f'android/app/src/main/res/mipmap-{density}/ic_launcher.png', size)
+for name, size in [('Icon-192.png', 192), ('Icon-maskable-192.png', 192), ('Icon-512.png', 512), ('Icon-maskable-512.png', 512)]:
+    save(flutter / 'web/icons' / name, size)
+save(flutter / 'web/favicon.png', 192)
+for suffix, scale in [('', 1), ('@2x', 2), ('@3x', 3)]:
+    save(flutter / f'ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage{suffix}.png', 168 * scale)
+print('Rendered the supplied full-colour TGTHR logo into web, Android, iOS and launch assets.')

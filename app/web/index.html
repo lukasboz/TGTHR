@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Good plans, together. Find an activity your whole group can get behind.">
-  <meta name="theme-color" content="#f3f8fc">
+  <meta name="theme-color" content="#f9f7ff">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="TGTHR">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
@@ -26,10 +26,10 @@
       return m.Engine;
     })().catch(error => { window.litertLmReady = undefined; throw error; });
   </script>
-  <style>html,body{margin:0;background:#f3f8fc}#loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;font:13px system-ui,sans-serif;color:#38586f}#loading strong{font-size:23px;font-weight:500;letter-spacing:-1px;color:#001b2e}#loading p{margin-top:14px}</style>
+  <style>html,body{margin:0;background:#f9f7ff}#loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;font:13px system-ui,sans-serif;color:#565275}#loading strong{font-size:23px;font-weight:500;letter-spacing:-1px;color:#121a50}#loading img{border-radius:24px;box-shadow:0 12px 40px #6617cb18}#loading p{margin-top:14px}</style>
 </head>
 <body>
-  <div id="loading" role="status"><strong>TGTHR</strong><p>Making room for everyone.</p></div>
+  <div id="loading" role="status"><img src="assets/assets/brand/tgthr-logo.jpg" width="144" height="144" alt="TGTHR logo"><p>Making room for everyone.</p></div>
   <script>
     window.addEventListener('flutter-first-frame',()=>document.getElementById('loading')?.remove());
     if('serviceWorker' in navigator){window.addEventListener('load',()=>{

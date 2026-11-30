@@ -1,7 +1,7 @@
 name: tgthr
 description: General group plans, with one shared Flutter interface.
 publish_to: none
-version: 0.4.2+7
+version: 0.4.3+8
 
 environment:
   sdk: ^3.14.0
@@ -42,6 +42,7 @@ flutter:
     - assets/shared/experience.json
     - assets/shared/design-tokens.json
     - assets/activities/
+    - assets/brand/
     - assets/firebase.json
     - assets/fonts/OFL.txt
   fonts:

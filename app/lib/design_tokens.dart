@@ -2,16 +2,26 @@
 import 'dart:ui';
 
 abstract final class DesignTokens {
-  static const canvas = Color(0xFFF3F8FC);
+  static const canvas = Color(0xFFF9F7FF);
   static const surface = Color(0xFFFFFFFF);
-  static const ink = Color(0xFF001B2E);
-  static const secondary = Color(0xFF38586F);
-  static const accent = Color(0xFF6279B8);
-  static const accentSoft = Color(0xFFDCECF6);
-  static const border = Color(0xFFC1DFF0);
-  static const orb = Color(0xFFC1DFF0);
-  static const muted = Color(0xFF48697E);
-  static const surfaceTint = Color(0xFFE9F3FA);
+  static const ink = Color(0xFF121A50);
+  static const secondary = Color(0xFF565275);
+  static const accent = Color(0xFF6617CB);
+  static const accentSoft = Color(0xFFEEE6FF);
+  static const border = Color(0xFFDED5F2);
+  static const orb = Color(0xFFDCCAF8);
+  static const muted = Color(0xFF655D80);
+  static const surfaceTint = Color(0xFFF5F0FF);
+  static const navy = Color(0xFF0C215D);
+  static const pink = Color(0xFFCF25C9);
+  static const cyan = Color(0xFF0DBBDD);
+  static const teal = Color(0xFF007A89);
+  static const green = Color(0xFF1A7E57);
+  static const successSoft = Color(0xFFE4F8EF);
+  static const magentaSoft = Color(0xFFFCE8FB);
+  static const cyanSoft = Color(0xFFE5F8FC);
+  static const yellow = Color(0xFFFFC363);
+  static const magenta = Color(0xFFA91BBD);
   static const double pageInset = 20;
   static const double cardRadius = 20;
   static const double controlRadius = 12;

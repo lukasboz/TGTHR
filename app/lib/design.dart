@@ -15,7 +15,22 @@ abstract final class MH {
       border = DesignTokens.border,
       orb = DesignTokens.orb,
       muted = DesignTokens.muted,
-      surfaceTint = DesignTokens.surfaceTint;
+      surfaceTint = DesignTokens.surfaceTint,
+      navy = DesignTokens.navy,
+      pink = DesignTokens.pink,
+      magenta = DesignTokens.magenta,
+      cyan = DesignTokens.cyan,
+      teal = DesignTokens.teal,
+      green = DesignTokens.green,
+      successSoft = DesignTokens.successSoft,
+      magentaSoft = DesignTokens.magentaSoft,
+      cyanSoft = DesignTokens.cyanSoft,
+      yellow = DesignTokens.yellow;
+  static const brandGradient = LinearGradient(
+    colors: [navy, accent, magenta],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
   // Text buttons that start a line keep their label on the content edge.
   static final flushText = TextButton.styleFrom(padding: EdgeInsets.zero);
   // One value size for dropdowns, matching text fields.
@@ -27,15 +42,15 @@ abstract final class MH {
     fontFamily: 'Inter',
     scaffoldBackgroundColor: canvas,
     colorScheme: const ColorScheme.light(
-      primary: ink,
+      primary: accent,
       onPrimary: surface,
       primaryContainer: accentSoft,
       onPrimaryContainer: ink,
-      secondary: accent,
+      secondary: teal,
       onSecondary: surface,
       secondaryContainer: accentSoft,
       onSecondaryContainer: ink,
-      tertiary: accent,
+      tertiary: green,
       surface: surface,
       onSurface: ink,
       onSurfaceVariant: secondary,
@@ -87,7 +102,7 @@ abstract final class MH {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: ink,
+        backgroundColor: accent,
         foregroundColor: Colors.white,
         minimumSize: const Size(44, 44),
         padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 12),
@@ -210,7 +225,7 @@ class GlassSurface extends StatelessWidget {
         borderRadius: BorderRadius.circular(radius),
         boxShadow: [
           BoxShadow(
-            color: MH.ink.withValues(alpha: .045),
+            color: MH.accent.withValues(alpha: .065),
             blurRadius: 24,
             offset: const Offset(0, 7),
           ),
@@ -230,16 +245,17 @@ class GlassSurface extends StatelessWidget {
 }
 
 class Eyebrow extends StatelessWidget {
-  const Eyebrow(this.text, {super.key});
+  const Eyebrow(this.text, {super.key, this.color = MH.accent});
   final String text;
+  final Color color;
   @override
   Widget build(BuildContext context) => Text(
     text.toUpperCase(),
-    style: const TextStyle(
+    style: TextStyle(
       fontSize: 9,
       fontWeight: FontWeight.w500,
       letterSpacing: 1.7,
-      color: MH.muted,
+      color: color,
     ),
   );
 }
@@ -251,18 +267,28 @@ class Brand extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Icon(
-        Icons.people_outline_rounded,
-        size: large ? 25 : 22,
-        color: MH.accent,
+      Image.asset(
+        'assets/brand/tgthr-bird.png',
+        width: large ? 36 : 30,
+        height: large ? 46 : 38,
+        fit: BoxFit.contain,
+        excludeFromSemantics: true,
       ),
-      const SizedBox(width: 7),
-      Text(
-        'TGTHR',
+      const SizedBox(width: 9),
+      Text.rich(
+        const TextSpan(
+          children: [
+            TextSpan(text: 'TGTHR'),
+            TextSpan(
+              text: '.',
+              style: TextStyle(color: MH.pink),
+            ),
+          ],
+        ),
         style: TextStyle(
           fontSize: large ? 20 : 18,
-          fontWeight: FontWeight.w600,
-          letterSpacing: .8,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 1,
           color: MH.ink,
         ),
       ),

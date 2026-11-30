@@ -88,6 +88,10 @@ void main() {
     await tester.pumpWidget(TGTHRApp(store: store));
     await tester.runAsync(() async {
       final context = tester.element(find.byType(MeetShell));
+      await precacheImage(
+        const AssetImage('assets/brand/tgthr-bird.png'),
+        context,
+      );
       for (final photo in store.data.catalog.map((a) => a.photo).toSet()) {
         await precacheImage(
           AssetImage('assets/activities/$photo.jpg'),
