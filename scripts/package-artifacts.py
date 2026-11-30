@@ -8,14 +8,14 @@ out = root / 'artifacts'
 out.mkdir(exist_ok=True)
 apk = root / 'app/build/app/outputs/flutter-apk/app-debug.apk'
 if apk.exists():
-    shutil.copy2(apk, out / 'MeetHalfway-android-debug.apk')
+    shutil.copy2(apk, out / 'TGTHR-android-debug.apk')
 if (root / 'dist/flutter_bootstrap.js').exists():
-    with ZipFile(out / 'MeetHalfway-flutter-web.zip', 'w', ZIP_DEFLATED) as archive:
+    with ZipFile(out / 'TGTHR-flutter-web.zip', 'w', ZIP_DEFLATED) as archive:
         for file in (root / 'dist').rglob('*'):
             if file.is_file():
                 archive.write(file, file.relative_to(root / 'dist'))
 
-with ZipFile(out / 'MeetHalfway-flutter-source.zip', 'w', ZIP_DEFLATED) as archive:
+with ZipFile(out / 'TGTHR-flutter-source.zip', 'w', ZIP_DEFLATED) as archive:
     for base in ['app', 'shared', 'scripts', 'docs', '.github', 'web/assets']:
         for file in (root / base).rglob('*'):
             if not file.is_file():

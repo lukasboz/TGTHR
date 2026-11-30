@@ -60,7 +60,7 @@ import java.time.*
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable private fun ColumnScope.CreateForm(m:MeetModel){
     var title by remember{mutableStateOf(m.seed.ifBlank{"Saturday, sorted."})};var name by remember{mutableStateOf(if(m.name=="You")""else m.name)};var date by remember{mutableStateOf(nextSaturday())};var live by remember{mutableStateOf(m.configured)};var pickDate by remember{mutableStateOf(false)}
-    Heading("Make a little time.",28);Caption("Start a plan. Bring your people. Find your halfway.")
+    Heading("Make a little time.",28);Caption("Start a plan. Bring your people. Come together.")
     Field("Plan name",title,70){title=it};Field("Your first name",name,30){name=it}
     Action("Which day?  $date",true){pickDate=true}
     SwitchField("Live room",live){live=it&&m.configured};Caption(if(live)"Friends join from their own phones or browsers with a private link."else"Explore the flow on this device with sample people.")

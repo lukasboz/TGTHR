@@ -1,4 +1,4 @@
-# MeetHalfway Flutter app
+# TGTHR Flutter app
 
 This is the canonical app for web, Android and iOS. The platform folders host the same UI implemented in `lib/`.
 

@@ -1,14 +1,16 @@
 // Generated from shared/design-tokens.json.
 import SwiftUI
 enum MHDesign {
-    static let canvas = Color(hex: 0xFCFCFE)
+    static let canvas = Color(hex: 0xF3F8FC)
     static let surface = Color(hex: 0xFFFFFF)
-    static let ink = Color(hex: 0x292735)
-    static let secondary = Color(hex: 0x74647F)
-    static let accent = Color(hex: 0x8055CE)
-    static let accentSoft = Color(hex: 0xECE4F8)
-    static let border = Color(hex: 0xE7E1ED)
-    static let orb = Color(hex: 0xD8CEEE)
+    static let ink = Color(hex: 0x001B2E)
+    static let secondary = Color(hex: 0x38586F)
+    static let accent = Color(hex: 0x6279B8)
+    static let accentSoft = Color(hex: 0xDCECF6)
+    static let border = Color(hex: 0xC1DFF0)
+    static let orb = Color(hex: 0xC1DFF0)
+    static let muted = Color(hex: 0x48697E)
+    static let surfaceTint = Color(hex: 0xE9F3FA)
     static let pageInset: CGFloat = 20
     static let cardRadius: CGFloat = 20
     static let controlRadius: CGFloat = 12

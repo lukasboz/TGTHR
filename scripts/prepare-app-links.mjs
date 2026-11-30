@@ -16,6 +16,6 @@ if (sha) await fs.writeFile(path.join(dir, 'assetlinks.json'), JSON.stringify([{
   target: {namespace: 'android_app', package_name: 'app.meethalfway.mobile', sha256_cert_fingerprints: [sha.toUpperCase()]},
 }], null, 2) + '\n');
 if (team) await fs.writeFile(path.join(dir, 'apple-app-site-association'), JSON.stringify({
-  applinks: {details: [{appIDs: [`${team}.${bundle}`], components: ['invite', 'friend', 'room'].map(key => ({'/': '/', '?': {[key]: '*'}, comment: 'MeetHalfway links'}))}]},
+  applinks: {details: [{appIDs: [`${team}.${bundle}`], components: ['invite', 'friend', 'room'].map(key => ({'/': '/', '?': {[key]: '*'}, comment: 'TGTHR links'}))}]},
 }, null, 2) + '\n');
 console.log(`Prepared verified-app-link documents in ${dir}. Deploy them with the matching signed apps.`);

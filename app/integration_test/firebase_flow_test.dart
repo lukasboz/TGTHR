@@ -4,8 +4,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:meet_halfway/domain.dart';
-import 'package:meet_halfway/firebase_service.dart';
+import 'package:tgthr/domain.dart';
+import 'package:tgthr/firebase_service.dart';
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();

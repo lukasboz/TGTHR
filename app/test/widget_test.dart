@@ -5,10 +5,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:meet_halfway/app.dart';
-import 'package:meet_halfway/domain.dart';
-import 'package:meet_halfway/firebase_service.dart';
-import 'package:meet_halfway/store.dart';
+import 'package:tgthr/app.dart';
+import 'package:tgthr/domain.dart';
+import 'package:tgthr/firebase_service.dart';
+import 'package:tgthr/store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class RecordingCloud extends FirebaseService {
@@ -85,7 +85,7 @@ void main() {
     addTearDown(
       tester.binding.platformDispatcher.clearAccessibilityFeaturesTestValue,
     );
-    await tester.pumpWidget(MeetHalfwayApp(store: store));
+    await tester.pumpWidget(TGTHRApp(store: store));
     await tester.runAsync(() async {
       final context = tester.element(find.byType(MeetShell));
       for (final photo in store.data.catalog.map((a) => a.photo).toSet()) {

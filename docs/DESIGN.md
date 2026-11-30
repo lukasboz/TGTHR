@@ -22,4 +22,4 @@ Activity photos are downloaded and bundled locally. They illustrate categories, 
 | `food.jpg` | [Unsplash dining photograph](https://images.unsplash.com/photo-1414235077428-338989a2e8c0) |
 | `market.jpg` | [Toronto waterfront panorama](https://unsplash.com/es/fotos/foto-de-paisaje-de-la-ciudad-MI0lyrjy1IA) |
 
-The photographs are provided under the [Unsplash License](https://unsplash.com/license), independently of the MIT license covering MeetHalfway’s original code. All app icons are generated from the repository’s own geometric mark.
+The photographs are provided under the [Unsplash License](https://unsplash.com/license), independently of the MIT license covering TGTHR’s original code. All app icons are generated from the repository’s own geometric mark.

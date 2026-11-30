@@ -1,12 +1,12 @@
-# MeetHalfway product specification
+# TGTHR product specification
 
 ## Product promise
 
 “Find a plan everyone can get behind, without making everyone explain themselves.”
 
-MeetHalfway turns a group’s separate preferences into a real shared decision. The first audience is Toronto friends, roommates and small social groups who want an inexpensive afternoon or evening together and have different budgets, interests, starting areas and energy levels. The primary outcome is a mutually accepted activity and a calendar invitation.
+TGTHR turns a group’s separate preferences into a real shared decision. The first audience is Toronto friends, roommates and small social groups who want an inexpensive afternoon or evening together and have different budgets, interests, starting areas and energy levels. The primary outcome is a mutually accepted activity and a calendar invitation.
 
-The shared Flutter app offers downloaded local drafting and optional cloud AI with explicit consent. A person may ask the model to draft a preference card from a note, edit it, then review exactly what is shared. Cloud shortlist explanations require separate consent. Manual controls and deterministic planning work without AI. Raw notes are not saved by MeetHalfway.
+The shared Flutter app offers downloaded local drafting and optional cloud AI with explicit consent. A person may ask the model to draft a preference card from a note, edit it, then review exactly what is shared. Cloud shortlist explanations require separate consent. Manual controls and deterministic planning work without AI. Raw notes are not saved by TGTHR.
 
 ## Why someone would use it twice
 

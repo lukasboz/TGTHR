@@ -256,7 +256,7 @@ class ActivityOrbit extends StatelessWidget {
       ];
       final placed = _layoutPeople(context, centre, orbSize, avatar, tiles);
       final caption = home
-          ? 'Find your halfway'
+          ? 'Come together'
           : ready
           ? 'Common ground, found.'
           : 'Bringing everyone together.';

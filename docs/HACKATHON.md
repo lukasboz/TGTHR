@@ -15,14 +15,14 @@ The official deadline is **November 30 at 2 p.m. Pacific / 5 p.m. Eastern**. Sub
 
 | Time | Show | Say |
 | --- | --- | --- |
-| 0:00–0:15 | App home, then Alex and Maya in the live room | “Planning with friends means balancing different budgets, travel limits and interests. MeetHalfway helps everyone find a plan they can actually agree to.” |
+| 0:00–0:15 | App home, then Alex and Maya in the live room | “Planning with friends means balancing different budgets, travel limits and interests. TGTHR helps everyone find a plan they can actually agree to.” |
 | 0:15–0:45 | Preferences → type note → Draft on this device → editable card → on-device receipt | “Firebase AI Logic turns this private note into a draft on the device. I review the card before sharing. The private note has no automatic cloud fallback.” |
 | 0:45–1:10 | Share the card; second browser/iPhone displays the same room | “Only approved preferences enter our shared Firebase room. The same interface works on the web, Android and iPhone.” Show only platforms actually captured. |
 | 1:10–1:35 | Lower Maya’s budget; shortlist changes; show Outside our limits | “A high average score cannot erase someone’s hard limit. The planner filters those limits first, then looks for the fairest fit.” |
 | 1:35–2:00 | Cloud explanation disclosure → approve → genuine response and model receipt | “With permission, Firebase’s cloud model explains the eligible shortlist. It receives approved cards and options; it cannot override the constraints.” |
 | 2:00–2:30 | Host proposes; Maya chooses discuss, then accepts; Alex accepts; confirm | “Nobody is counted in silently. A changed proposal needs fresh votes, and confirmation requires everyone.” |
 | 2:30–2:45 | Confirmed plan → calendar export/share | “Now the group has a plan, a time and something they can put in their calendars.” |
-| 2:45–2:50 | End card: app URL and public GitHub repo | “MeetHalfway. Good plans, together.” |
+| 2:45–2:50 | End card: app URL and public GitHub repo | “TGTHR. Good plans, together.” |
 
 Record the real app first and narrate afterward. Keep roughly 320–360 spoken words. Trim dead time; if an inference wait is shortened, label the cut “wait shortened.” Keep the successful input/output and receipt visible. Do not fabricate responses, relabel a sample group as live users, or claim bookings, live venue prices or measured user impact without evidence.
 

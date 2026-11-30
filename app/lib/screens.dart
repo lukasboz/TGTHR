@@ -253,7 +253,7 @@ class PlansScreen extends StatelessWidget {
                           child: Eyebrow(
                             room.status == 'confirmed'
                                 ? 'All set'
-                                : 'Finding your halfway',
+                                : 'Finding common ground',
                           ),
                         ),
                         Text(
@@ -970,7 +970,7 @@ class VotingPanel extends StatelessWidget {
               mimeType: 'text/calendar',
             ),
           ],
-          fileNameOverrides: ['meethalfway-plan.ics'],
+          fileNameOverrides: ['tgthr-plan.ics'],
           sharePositionOrigin: const Rect.fromLTWH(20, 80, 200, 50),
         ),
       );
@@ -1238,7 +1238,7 @@ class PrivacyScreen extends StatelessWidget {
           (
             Icons.edit_note_rounded,
             'Your words, your choice.',
-            'Draft with a downloaded model on this device, use manual controls, or choose cloud AI with explicit approval. MeetHalfway keeps raw notes out of saved plans and preference history.',
+            'Draft with a downloaded model on this device, use manual controls, or choose cloud AI with explicit approval. TGTHR keeps raw notes out of saved plans and preference history.',
           ),
           (
             Icons.verified_user_outlined,

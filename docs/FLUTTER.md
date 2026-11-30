@@ -30,7 +30,7 @@ bash scripts/flutter.sh pub get
 bash scripts/flutter.sh build ios --release --no-codesign
 ```
 
-The hosted macOS job has successfully compiled this app. For Linux device installation, download the `ios-development-unsigned-app` artifact and unpack `MeetHalfway-unsigned-app.tar.gz` into `artifacts/ios/`. Its tarball preserves framework symlinks and executable permissions. With a paired, unlocked iPhone connected:
+The hosted macOS job has successfully compiled this app. For Linux device installation, download the `ios-development-unsigned-app` artifact and unpack `TGTHR-unsigned-app.tar.gz` into `artifacts/ios/`. Its tarball preserves framework symlinks and executable permissions. With a paired, unlocked iPhone connected:
 
 ```sh
 bash scripts/install-ios.sh

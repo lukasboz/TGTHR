@@ -1,8 +1,8 @@
-# MeetHalfway
+# TGTHR
 
 **Good plans, together. One Flutter interface for web, Android and iOS.**
 
-MeetHalfway helps a group choose an activity that respects everyone’s budget, travel limit, availability and interests. Its visual reference is [Yumi’s web dashboard](https://www.aarushagarwal.dev/projects/Yumi): a pale-blue canvas, translucent navigation, ice-blue glass orb, activity-photo orbit and floating composer.
+TGTHR helps a group choose an activity that respects everyone’s budget, travel limit, availability and interests. Its visual reference is [Yumi’s web dashboard](https://www.aarushagarwal.dev/projects/Yumi): a pale-blue canvas, translucent navigation, ice-blue glass orb, activity-photo orbit and floating composer.
 
 The canonical application is **[`app/`](app/)**. All three platforms use the same Dart widgets, bundled Inter fonts, icons, photos, controls and planner. Layout changes depend on viewport size, not operating system. Phone navigation becomes a sidebar at 760 logical pixels. Firebase AI Logic drafts preferences with Gemini Nano on supported desktop Chrome and Android devices. Optional portable downloaded models serve other devices. Cloud preference drafting and shortlist explanations require separate, explicit consent.
 
@@ -65,7 +65,7 @@ The bundled twelve Toronto activities remain **sample data**. Place search is
 real OSM data; prices, opening windows, quietness and access are host-reviewed,
 not live commercial availability. The host explicitly chooses estimates or fresh sourced travel. Automatic bookings and payments are outside this product.
 
-This is **v0.4.1 (build 6)**. Flutter analysis, all 38 Flutter tests and all 13 Firestore authorization tests pass. Desktop and phone visual baselines have been reviewed. Actual model inference requires compatible hardware and is distinct from compilation and mocked tests.
+This is **v0.4.2 (build 7)**. Flutter analysis, all 38 Flutter tests and all 13 Firestore authorization tests pass. Desktop and phone visual baselines have been reviewed. Actual model inference requires compatible hardware and is distinct from compilation and mocked tests.
 See [current status](docs/STATUS.md) and [platform setup](docs/PLATFORMS.md).
 
 ## Firebase

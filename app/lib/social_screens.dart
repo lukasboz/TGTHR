@@ -39,7 +39,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
       await Clipboard.setData(ClipboardData(text: value));
       await SharePlus.instance.share(
         ShareParams(
-          text: 'Add me on MeetHalfway: $value',
+          text: 'Add me on TGTHR: $value',
           sharePositionOrigin: const Rect.fromLTWH(20, 80, 200, 50),
         ),
       );
@@ -259,7 +259,7 @@ class HistoryScreen extends StatelessWidget {
                 mimeType: 'text/calendar',
               ),
             ],
-            fileNameOverrides: ['meethalfway-plan.ics'],
+            fileNameOverrides: ['tgthr-plan.ics'],
             sharePositionOrigin: const Rect.fromLTWH(20, 80, 200, 50),
           ),
         );

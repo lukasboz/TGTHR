@@ -59,7 +59,7 @@ Future<bool> cloudConsent(BuildContext context, {required bool note}) async =>
         ),
         content: Text(
           note
-              ? 'Your note and current preference card will be sent to Google’s cloud AI through Firebase. MeetHalfway won’t save the raw note. You can edit the draft and review exactly what your group sees before sharing.'
+              ? 'Your note and current preference card will be sent to Google’s cloud AI through Firebase. TGTHR won’t save the raw note. You can edit the draft and review exactly what your group sees before sharing.'
               : 'The group’s approved preference cards and the top eligible activities will be sent to Google’s cloud AI through Firebase. It will explain the fit and tradeoffs. It cannot change anyone’s limits or add an activity.',
         ),
         actions: [

@@ -4,15 +4,15 @@ import PackageDescription
 // 12.19.3 is the newest 12.x patch and retains Firebase's iOS 26 hybrid API.
 // Firebase 13.x's replacement uses iOS 27 Foundation Models APIs; see docs/PLATFORMS.md.
 let package = Package(
-    name: "MeetHalfway",
+    name: "TGTHR",
     platforms: [.iOS(.v17)],
-    products: [.library(name: "MeetHalfway", type: .dynamic, targets: ["MeetHalfway"])],
+    products: [.library(name: "TGTHR", type: .dynamic, targets: ["TGTHR"])],
     dependencies: [
         .package(url: "https://github.com/firebase/firebase-ios-sdk.git", exact: "12.19.3")
     ],
     targets: [
         .target(
-            name: "MeetHalfway",
+            name: "TGTHR",
             dependencies: [
                 .product(name: "FirebaseAILogic", package: "firebase-ios-sdk"),
                 .product(name: "FirebaseCore", package: "firebase-ios-sdk"),

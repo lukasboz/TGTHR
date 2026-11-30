@@ -1,5 +1,5 @@
 {
-  "id": "/", "name": "MeetHalfway", "short_name": "MeetHalfway",
+  "id": "/", "name": "TGTHR", "short_name": "TGTHR",
   "description": "Private preferences. Fairer plans. Good times together.",
   "start_url": "./", "scope": "./", "display": "standalone",
   "background_color": "#fcfcfe", "theme_color": "#fcfcfe",

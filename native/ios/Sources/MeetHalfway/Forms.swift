@@ -106,7 +106,7 @@ struct CreateRoomForm: View {
     @State private var live=true
     var body: some View {
         Form {
-            Section {Text("Make a little time.").font(MHDesign.font(28,weight:.semibold));Text("Start a plan. Bring your people. Find your halfway.").foregroundStyle(MHDesign.secondary)}
+            Section {Text("Make a little time.").font(MHDesign.font(28,weight:.semibold));Text("Start a plan. Bring your people. Come together.").foregroundStyle(MHDesign.secondary)}
             Section("The plan") {TextField("Plan name",text:$title);TextField("Your first name",text:$name);DatePicker("Which day?",selection:$date,in:Calendar.current.startOfDay(for:Date())...,displayedComponents:.date)}
             Section {Toggle("Live room",isOn:$live).disabled(!store.configured);Text(live ? "Friends join from their own phones or browsers with a private link." : "Explore the planning flow on this device with sample people.").font(MHDesign.font(12)).foregroundStyle(MHDesign.secondary)}
             Section {Button("Make a plan") {store.run {try await store.create(title:title,date:PlanFormat.dateString(date),displayName:name,live:live)}}.buttonStyle(MHButtonStyle()).disabled(store.busy)}

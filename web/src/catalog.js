@@ -29,7 +29,7 @@ export const CATALOG = [
   make('bellwoods','The picnic everyone needed','Trinity Bellwoods Park','Queen West',43.647,-79.414,12,['outdoors','food'],2,false,null,'picnic','A bring-your-own picnic, a blanket, and no complicated agenda.','https://www.toronto.ca/explore-enjoy/parks-recreation/'),
   make('distillery','Wander somewhere different','Distillery Historic District','Distillery',43.650,-79.359,16,['art','coffee','outdoors'],2,false,null,'market','A relaxed stroll, independent shops, and a coffee stop.','https://www.thedistillerydistrict.com/'),
   make('music','An evening with a soundtrack','Toronto Music Garden','Waterfront',43.637,-79.394,0,['music','outdoors'],1,false,null,'water','Explore the garden together. Check the venue for any live programming.','https://harbourfrontcentre.com/'),
-  make('sample-studio','Make something together','MeetHalfway sample studio','Downtown · fictional demo venue',43.653,-79.384,24,['art','games','coffee'],1,true,true,'studio','A fictional, step-free workshop used to test accessibility constraints.','')
+  make('sample-studio','Make something together','TGTHR sample studio','Downtown · fictional demo venue',43.653,-79.384,24,['art','games','coffee'],1,true,true,'studio','A fictional, step-free workshop used to test accessibility constraints.','')
 ];
 export const DEMO_MEMBERS = [
   {id:'alex',name:'Alex',initials:'AL',color:'sage',card:{areaId:'annex',maxSpend:30,maxTravel:45,mode:'transit',interests:['games','art','coffee'],earliest:960,latest:1320,quiet:false,indoors:false,stepFree:false}},

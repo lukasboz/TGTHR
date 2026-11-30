@@ -834,7 +834,7 @@ String calendarFile(
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//MeetHalfway//Flutter//EN',
+    'PRODID:-//TGTHR//Flutter//EN',
     'BEGIN:VTIMEZONE',
     'TZID:America/Toronto',
     'BEGIN:STANDARD',

@@ -31,7 +31,7 @@ files = {}
 for source, extension in [(apk, 'apk'), (bundle, 'aab')]:
     if not source.exists():
         continue
-    name = f'MeetHalfway-{version}.{extension}'
+    name = f'TGTHR-{version}.{extension}'
     shutil.copyfile(source, output / name)
     files[name] = {'bytes': source.stat().st_size, 'sha256': hashlib.sha256(source.read_bytes()).hexdigest()}
 # Spark Hosting rejects executable binaries. Keep installable files in the

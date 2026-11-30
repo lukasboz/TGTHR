@@ -1,7 +1,7 @@
-name: meet_halfway
+name: tgthr
 description: General group plans, with one shared Flutter interface.
 publish_to: none
-version: 0.4.1+6
+version: 0.4.2+7
 
 environment:
   sdk: ^3.14.0

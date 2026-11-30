@@ -33,7 +33,7 @@ console.log('Checking Firebase sign-in and project access…');
 const projects=items(cli(['projects:list']));
 if(!projects.some(p=>p.projectId===project)){
   if(!args.includes('--create'))throw new Error('Project is not accessible. Sign in or use --create for a new project.');
-  cli(['projects:create',project,'--display-name','MeetHalfway']);
+  cli(['projects:create',project,'--display-name','TGTHR']);
 }
 await writeFile('.firebaserc',JSON.stringify({projects:{default:project}},null,2)+'\n');
 let apps=items(cli(['apps:list','--project',project]));
@@ -43,9 +43,9 @@ async function ensure(platform,displayName,extra=[]){
   if(!found?.appId)throw new Error(`Could not resolve the ${platform} app ID.`);
   return found;
 }
-const web=await ensure('WEB','MeetHalfway-Web');
-const android=await ensure('ANDROID','MeetHalfway-Android',['--package-name','app.meethalfway.mobile']);
-const ios=await ensure('IOS','MeetHalfway-iOS',['--bundle-id',bundle]);
+const web=await ensure('WEB','TGTHR-Web');
+const android=await ensure('ANDROID','TGTHR-Android',['--package-name','app.meethalfway.mobile']);
+const ios=await ensure('IOS','TGTHR-iOS',['--bundle-id',bundle]);
 const webResult=cli(['apps:sdkconfig','WEB',web.appId,'--project',project]);
 const webConfig=typeof webResult.sdkConfig==='object'?webResult.sdkConfig:JSON.parse(typeof webResult.sdkConfig==='string'?webResult.sdkConfig:configText(webResult));
 let previous={};try{previous=JSON.parse(await readFile('web/firebase-config.local.json','utf8'));}catch{}
@@ -62,7 +62,7 @@ const nativeConfig=Object.fromEntries(keys.map(key=>{
 }));
 await writeFile('native/ios/Resources/NativeConfig.plist',`<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict>${Object.entries(nativeConfig).map(([k,v])=>`<key>${k}</key><string>${xmlEscape(v)}</string>`).join('')}</dict></plist>`);
 console.log('Registered all three apps and wrote ignored client configurations. Provisioning Firebase AI Logic…');
-console.log('The current Firebase CLI asks which app to provision. Select MeetHalfway-Web; the API is enabled for this project. Native App Check registration follows separately.');
+console.log('The current Firebase CLI asks which app to provision. Select TGTHR-Web; the API is enabled for this project. Native App Check registration follows separately.');
 const initArgs=['-y','firebase-tools@latest','init','ailogic','--project',project];
 const initialized=process.platform==='win32'
   ?spawnSync('cmd.exe',['/d','/s','/c',`npx ${initArgs.map(a=>`"${a}"`).join(' ')}`],{cwd:workspace,stdio:'inherit'})
@@ -74,4 +74,4 @@ const databases=items(cli(['firestore:databases:list','--project',project]));
 if(!databases.some(d=>String(d.name||d.databaseId||'').endsWith('(default)'))){
   cli(['firestore:databases:create','(default)','--location','northamerica-northeast2','--project',project]);
 }
-console.log(`Configured MeetHalfway in ${project}. No paid billing was enabled. Configure App Check before testing live AI; then build, test and deploy.`);
+console.log(`Configured TGTHR in ${project}. No paid billing was enabled. Configure App Check before testing live AI; then build, test and deploy.`);

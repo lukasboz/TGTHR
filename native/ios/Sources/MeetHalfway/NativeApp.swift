@@ -4,7 +4,7 @@ import FirebaseAppCheck
 
 @main
 @MainActor
-struct MeetHalfwayApp: App {
+struct TGTHRApp: App {
     @StateObject private var store: MeetStore
     init() { NativeFirebase.configureIfPresent(); _store = StateObject(wrappedValue:MeetStore()) }
     var body: some Scene {

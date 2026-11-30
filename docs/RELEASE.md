@@ -1,4 +1,4 @@
-# MeetHalfway 0.4.1 — submission release
+# TGTHR 0.4.1 — submission release
 
 ## Web and Firebase
 

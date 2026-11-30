@@ -2,14 +2,16 @@
 package app.meethalfway.mobile
 import androidx.compose.ui.graphics.Color
 object MHDesign {
-    val canvas = Color(0xFFFCFCFE)
+    val canvas = Color(0xFFF3F8FC)
     val surface = Color(0xFFFFFFFF)
-    val ink = Color(0xFF292735)
-    val secondary = Color(0xFF74647F)
-    val accent = Color(0xFF8055CE)
-    val accentSoft = Color(0xFFECE4F8)
-    val border = Color(0xFFE7E1ED)
-    val orb = Color(0xFFD8CEEE)
+    val ink = Color(0xFF001B2E)
+    val secondary = Color(0xFF38586F)
+    val accent = Color(0xFF6279B8)
+    val accentSoft = Color(0xFFDCECF6)
+    val border = Color(0xFFC1DFF0)
+    val orb = Color(0xFFC1DFF0)
+    val muted = Color(0xFF48697E)
+    val surfaceTint = Color(0xFFE9F3FA)
     const val pageInset = 20
     const val cardRadius = 20
     const val controlRadius = 12

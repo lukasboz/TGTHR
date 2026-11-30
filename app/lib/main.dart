@@ -15,7 +15,7 @@ Future<void> main() async {
   });
   try {
     final store = await MeetStore.load();
-    runApp(MeetHalfwayApp(store: store));
+    runApp(TGTHRApp(store: store));
   } catch (_) {
     runApp(
       MaterialApp(

@@ -12,12 +12,12 @@ import 'store.dart';
 import 'feature_screens.dart';
 import 'social_screens.dart';
 
-class MeetHalfwayApp extends StatelessWidget {
-  const MeetHalfwayApp({super.key, required this.store});
+class TGTHRApp extends StatelessWidget {
+  const TGTHRApp({super.key, required this.store});
   final MeetStore store;
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'MeetHalfway · Good plans, together.',
+    title: 'TGTHR · Good plans, together.',
     debugShowCheckedModeBanner: false,
     theme: MH.theme(),
     scrollBehavior: const MaterialScrollBehavior().copyWith(

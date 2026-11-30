@@ -54,7 +54,7 @@ Widget sourceCredits() => Wrap(
     ),
     TextButton(
       onPressed: () => launchUrl(Uri.parse(providerContact)),
-      child: const Text('MeetHalfway source and contact'),
+      child: const Text('TGTHR source and contact'),
     ),
   ],
 );
@@ -252,7 +252,7 @@ class _AccountScreenState extends State<AccountScreen> {
               mimeType: 'application/json',
             ),
           ],
-          fileNameOverrides: ['meethalfway-data.json'],
+          fileNameOverrides: ['tgthr-data.json'],
           sharePositionOrigin: const Rect.fromLTWH(20, 80, 200, 50),
         ),
       );
@@ -1069,7 +1069,7 @@ class _RouteDialogState extends State<RouteDialog> {
         ),
         TextButton(
           onPressed: () => launchUrl(Uri.parse(providerContact)),
-          child: const Text('MeetHalfway source and contact'),
+          child: const Text('TGTHR source and contact'),
         ),
       ],
     ),

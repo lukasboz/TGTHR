@@ -1,4 +1,4 @@
-# MeetHalfway for xtool
+# TGTHR for xtool
 
 This is a native SwiftUI application packaged with SwiftPM for xtool. The source
 archive includes the catalogue, photographs and Inter fonts in `Resources/Shared`

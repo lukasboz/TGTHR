@@ -84,8 +84,8 @@ jobs:
       - name: Compile AOT development build for local signing
         run: bash scripts/flutter.sh build ios --release --no-codesign --dart-define=APP_CHECK_DEBUG=true
       - name: Preserve app permissions and framework symlinks
-        run: tar -C app/build/ios/iphoneos -czf app/build/ios/MeetHalfway-unsigned-app.tar.gz Runner.app
+        run: tar -C app/build/ios/iphoneos -czf app/build/ios/TGTHR-unsigned-app.tar.gz Runner.app
       - uses: actions/upload-artifact@v7
         with:
           name: ios-development-unsigned-app
-          path: app/build/ios/MeetHalfway-unsigned-app.tar.gz
+          path: app/build/ios/TGTHR-unsigned-app.tar.gz

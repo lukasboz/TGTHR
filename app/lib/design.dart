@@ -257,22 +257,12 @@ class Brand extends StatelessWidget {
         color: MH.accent,
       ),
       const SizedBox(width: 7),
-      Text.rich(
-        TextSpan(
-          children: [
-            const TextSpan(
-              text: 'meet',
-              style: TextStyle(fontWeight: FontWeight.w400),
-            ),
-            const TextSpan(
-              text: 'halfway',
-              style: TextStyle(fontWeight: FontWeight.w600),
-            ),
-          ],
-        ),
+      Text(
+        'TGTHR',
         style: TextStyle(
           fontSize: large ? 20 : 18,
-          letterSpacing: -.8,
+          fontWeight: FontWeight.w600,
+          letterSpacing: .8,
           color: MH.ink,
         ),
       ),

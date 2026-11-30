@@ -94,7 +94,7 @@ struct OrbitView: View {
                         .position(x:centre.x+CGFloat(cos(angle))*radius,y:centre.y+CGFloat(sin(angle))*radius)
                 }
                 Button(action:onCentre) {GlassOrb().frame(width:MHDesign.orbSize,height:MHDesign.orbSize)}.buttonStyle(.plain).position(centre).accessibilityLabel("Explore the sample group").disabled(!home).accessibilityHidden(!home)
-                Text(home ? "Find your halfway" : ready ? "Common ground, found." : "Bringing everyone together.")
+                Text(home ? "Come together" : ready ? "Common ground, found." : "Bringing everyone together.")
                     .font(MHDesign.font(9)).foregroundStyle(MHDesign.secondary.opacity(0.8)).position(x:centre.x,y:centre.y+MHDesign.orbSize/2+21)
                 ForEach(Array(members.prefix(8).enumerated()),id:\.element.id) {index,member in
                     let angle = Double(index)/Double(max(members.count,1))*2*Double.pi-Double.pi/2
@@ -131,7 +131,7 @@ struct CalendarExport: Transferable {
     let content: String
     static var transferRepresentation: some TransferRepresentation {
         FileRepresentation(exportedContentType:UTType(filenameExtension:"ics")!) {value in
-            let file=FileManager.default.temporaryDirectory.appendingPathComponent("MeetHalfway-\(UUID().uuidString).ics")
+            let file=FileManager.default.temporaryDirectory.appendingPathComponent("TGTHR-\(UUID().uuidString).ics")
             try value.content.write(to:file,atomically:true,encoding:.utf8);return SentTransferredFile(file)
         }
     }

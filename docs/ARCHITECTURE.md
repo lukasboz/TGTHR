@@ -14,7 +14,7 @@ One Flutter app in `app/` targets web, Android and iOS. `lib/app.dart` owns the 
 
 ## AI boundary
 
-Manual controls are fully functional without AI. Optional note drafting sends the note and current card to Google’s cloud model only after the person accepts an explicit disclosure. The result must parse into the exact allowlisted card schema and pass validation before review. The note is not persisted by MeetHalfway. LocalAI in `local_ai.dart` separately runs downloaded models through LiteRT-LM. It owns capability checks, installation/cancellation and short-lived sessions; local errors never call Firebase AI. Web uses a dedicated web model export and WebGPU; phones use a small ARM64 model on CPU.
+Manual controls are fully functional without AI. Optional note drafting sends the note and current card to Google’s cloud model only after the person accepts an explicit disclosure. The result must parse into the exact allowlisted card schema and pass validation before review. The note is not persisted by TGTHR. LocalAI in `local_ai.dart` separately runs downloaded models through LiteRT-LM. It owns capability checks, installation/cancellation and short-lived sessions; local errors never call Firebase AI. Web uses a dedicated web model export and WebGPU; phones use a small ARM64 model on CPU.
 
 Shortlist explanation requires its own consent. Its payload contains approved cards under neutral labels (no member IDs) and the top three eligible candidates. Unknown/duplicate candidate IDs, invalid fields and oversized response text are rejected. A response is discarded if the plan revision changes while the request is running. The model never owns ranking, eligibility, permissions, votes or confirmation.
 

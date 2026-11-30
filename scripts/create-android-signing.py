@@ -20,7 +20,7 @@ environment = dict(os.environ, MEETHALFWAY_KEY_PASSWORD=password)
 subprocess.run([
     keytool, '-genkeypair', '-keystore', str(keystore), '-storetype', 'JKS',
     '-alias', 'meethalfway', '-keyalg', 'RSA', '-keysize', '4096',
-    '-validity', '10000', '-dname', 'CN=MeetHalfway',
+    '-validity', '10000', '-dname', 'CN=TGTHR',
     '-storepass:env', 'MEETHALFWAY_KEY_PASSWORD', '-keypass:env', 'MEETHALFWAY_KEY_PASSWORD',
 ], env=environment, check=True, stdout=subprocess.DEVNULL)
 keystore.chmod(0o600)

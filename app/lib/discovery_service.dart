@@ -74,7 +74,7 @@ class DiscoveryService {
   };
   Map<String, String> get headers => {
     'Accept': 'application/json',
-    if (!kIsWeb) 'User-Agent': 'MeetHalfway/0.4 ($providerContact)',
+    if (!kIsWeb) 'User-Agent': 'TGTHR/0.4 ($providerContact)',
   };
 
   Future<List<Venue>> search(

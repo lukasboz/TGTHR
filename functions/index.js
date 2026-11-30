@@ -49,7 +49,7 @@ export const planNotifications = onDocumentCreated({...config, document: 'rooms/
     if (devices.empty) { await inbox.update({sent: true, leaseUntil: FieldValue.delete()}); continue; }
     const outcome = await getMessaging().sendEachForMulticast({
       fids: devices.docs.map(doc => doc.data().fid),
-      notification: {title: 'MeetHalfway', body: descriptions[change.type]},
+      notification: {title: 'TGTHR', body: descriptions[change.type]},
       data: {roomId: room.id},
       android: {collapseKey: room.id, notification: {tag: room.id}},
       apns: {headers: {'apns-collapse-id': room.id}},

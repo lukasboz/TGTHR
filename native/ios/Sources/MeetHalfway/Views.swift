@@ -24,14 +24,14 @@ struct MeetRootView: View {
             }.safeAreaInset(edge:.bottom,spacing:0) {if geo.size.width < 760 {bottomBar.padding(.horizontal,16).padding(.bottom,8).padding(.top,6)}}
         }.font(MHDesign.font(MHDesign.bodySize)).foregroundStyle(MHDesign.ink)
             .sheet(item:$store.sheet) {MeetSheets(sheet:$0).environmentObject(store).presentationCornerRadius(28)}
-            .alert("MeetHalfway",isPresented:Binding(get:{store.message != nil},set:{if !$0 {store.message=nil}})) {Button("OK") {store.message=nil}} message: {Text(store.message ?? "")}
+            .alert("TGTHR",isPresented:Binding(get:{store.message != nil},set:{if !$0 {store.message=nil}})) {Button("OK") {store.message=nil}} message: {Text(store.message ?? "")}
             .overlay(alignment:.top) {if store.busy {Label {Text("Bringing your plan together…")} icon:{ProgressView()}.font(MHDesign.font(12)).padding(13).mhGlass(18).padding(.top,70)}}
             .task(id:store.roomId) {if let id=store.roomId {await store.watch(id)}}
     }
     private func navigate(_ id: String) {store.tab=id;store.showPreferences=false;if id == "home" || id == "plans" {store.roomId=nil;store.room=nil}}
     private var header: some View {
         HStack {
-            Button {navigate("home")} label:{HStack(spacing:5) {Image(systemName:"person.2").foregroundStyle(MHDesign.accent);Text("meet").font(MHDesign.font(18))+Text("halfway").font(MHDesign.font(18,weight:.semibold))}}.buttonStyle(.plain)
+            Button {navigate("home")} label:{HStack(spacing:5) {Image(systemName:"person.2").foregroundStyle(MHDesign.accent);Text("TGTHR").font(MHDesign.font(18,weight:.semibold))}}.buttonStyle(.plain)
             Spacer();Label("Toronto",systemImage:"mappin").font(MHDesign.font(10)).padding(.horizontal,11).padding(.vertical,8).mhGlass(24)
         }.padding(.horizontal,20).frame(height:62)
     }
@@ -42,7 +42,7 @@ struct MeetRootView: View {
     }
     private var sidebar: some View {
         VStack(alignment:.leading,spacing:12) {
-            Text("meethalfway").font(MHDesign.font(23,weight:.semibold)).padding(.vertical,25)
+            Text("TGTHR").font(MHDesign.font(23,weight:.semibold)).padding(.vertical,25)
             ForEach(tabs,id:\.0) {item in Button {navigate(item.0)} label:{Label(item.1,systemImage:item.2).font(MHDesign.font(13)).padding(12).frame(maxWidth:.infinity,minHeight:44,alignment:.leading).foregroundStyle(store.tab == item.0 ? MHDesign.accent : MHDesign.secondary).background(store.tab == item.0 ? MHDesign.accentSoft.opacity(0.8) : .clear,in:RoundedRectangle(cornerRadius:11))}.buttonStyle(.plain)}
             Spacer();Text("Your people. Your privacy.").font(MHDesign.font(12,weight:.medium));Text("Private thoughts stay with you.\nGood plans bring you together.").font(MHDesign.font(11)).foregroundStyle(MHDesign.secondary)
         }.padding(18).frame(width:MHDesign.sidebarWidth).frame(maxHeight:.infinity).background(MHDesign.accentSoft.opacity(0.25))
@@ -83,7 +83,7 @@ struct PlansView: View {
             HStack {Button("New plan") {store.planSeed="";store.sheet = .create}.buttonStyle(MHButtonStyle());Button("Join with a link") {store.sheet = .join}.buttonStyle(MHButtonStyle(outlined:true))}
             ForEach(store.cloudRooms+store.localRooms) {room in Button {store.open(room.id)} label:{
                 VStack(alignment:.leading,spacing:16) {
-                    HStack {Text(room.status == "confirmed" ? "All set" : "Finding your halfway");Spacer();Text(room.local ? "On this device" : "Live room")}.font(MHDesign.font(10)).foregroundStyle(MHDesign.accent)
+                    HStack {Text(room.status == "confirmed" ? "All set" : "Finding common ground");Spacer();Text(room.local ? "On this device" : "Live room")}.font(MHDesign.font(10)).foregroundStyle(MHDesign.accent)
                     Text(room.title).font(MHDesign.font(22,weight:.medium));Text("\(room.date) · Toronto").font(MHDesign.font(12)).foregroundStyle(MHDesign.secondary)
                     HStack {Label("\(room.memberIds.count) people",systemImage:"person.2");Spacer();Label("Open plan",systemImage:"chevron.right")}.font(MHDesign.font(11)).foregroundStyle(MHDesign.secondary)
                 }.padding(20).frame(maxWidth:.infinity,alignment:.leading).mhGlass()

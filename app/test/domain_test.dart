@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:meet_halfway/domain.dart';
+import 'package:tgthr/domain.dart';
 
 void main() {
   final data = Experience.fromJson(

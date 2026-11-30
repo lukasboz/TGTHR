@@ -50,7 +50,7 @@ function pick(platform,predicate){
   if(!chosen?.appId)throw new Error(`Could not select the existing ${platform} app. Check the requested bundle/package identifier.`);
   return chosen;
 }
-const web=pick('WEB',app=>app.appId===previous.firebase?.appId||app.displayName==='MeetHalfway-Web');
+const web=pick('WEB',app=>app.appId===previous.firebase?.appId||app.displayName==='TGTHR-Web');
 const android=pick('ANDROID',app=>app.packageName===packageName||app.namespace===packageName);
 const ios=pick('IOS',app=>app.bundleId===bundle||app.namespace===bundle);
 const webResult=firebase(['apps:sdkconfig','WEB',web.appId]);

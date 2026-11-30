@@ -13,5 +13,5 @@ const server=http.createServer(async(req,res)=>{
     res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});res.end(await readFile(file));
   }catch{res.writeHead(404);res.end('Not found');}
 });
-server.listen(port,host,()=>console.log(`MeetHalfway Local: http://${host}:${port}`));
+server.listen(port,host,()=>console.log(`TGTHR Local: http://${host}:${port}`));
 for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>server.close(()=>process.exit(0)));

@@ -1,4 +1,12 @@
-MeetHalfway 0.4.1 (build 6)
+TGTHR 0.4.2 (build 7)
+
+- Renamed the app to TGTHR across the interface, native labels, web install metadata, invitations, notifications and exports.
+- Replaced the former MH app icon with a T mark and refreshed screenshot baselines.
+- Existing app identifiers, Firebase project, account data and signing identity are preserved for in-place updates.
+
+Previous release notes follow.
+
+TGTHR 0.4.1 (build 6)
 
 - Firebase AI Logic device-only drafting through Gemini Nano on supported desktop Chrome and Android devices.
 - Explicit portable-model choice for other devices; private prompts never automatically fall back to cloud.

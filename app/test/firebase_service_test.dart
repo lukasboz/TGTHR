@@ -5,9 +5,9 @@ import 'dart:io';
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:firebase_core/firebase_core.dart' show FirebaseException;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:meet_halfway/domain.dart';
-import 'package:meet_halfway/firebase_service.dart';
-import 'package:meet_halfway/store.dart';
+import 'package:tgthr/domain.dart';
+import 'package:tgthr/firebase_service.dart';
+import 'package:tgthr/store.dart';
 
 class TestCloud extends FirebaseService {
   TestCloud(ModelRequest request) : super({}, modelRequest: request);

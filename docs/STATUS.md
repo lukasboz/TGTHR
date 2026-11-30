@@ -1,6 +1,6 @@
 # Project status
 
-_As of November 30, 2026 · version 0.4.1 (build 6)_
+_As of November 30, 2026 · version 0.4.2 (build 7)_
 
 The canonical Flutter app is `app/`. The implementation is published on
 [`main`](https://github.com/lukasboz/HybridAILarp).

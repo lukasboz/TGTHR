@@ -28,7 +28,7 @@ export function orbitMarkup({members,ideas,selected=null,home=false,ready=true,l
     </div>
     <div class="orb-centre">
       <${home?'button':'div'} class="glass-orb" ${home?'data-action="open-demo" aria-label="Explore the sample group"':'aria-hidden="true"'}><span class="orb-sheen"></span><span class="orb-lens"></span><span class="orb-spark"></span></${home?'button':'div'}>
-      <span class="orb-caption">${home?'Find your halfway':ready?'Common ground, found.':'Bringing everyone together.'}</span>
+      <span class="orb-caption">${home?'Come together':ready?'Common ground, found.':'Bringing everyone together.'}</span>
     </div>
     <div class="orbit-legend">${icon(home?'spark':'users')}<span>${home?'A world of possibilities. One plan together.':ready?'Bright ideas meet everyone’s shared limits.':'Your shortlist appears when everyone shares a card.'}</span></div>
   </div>`;

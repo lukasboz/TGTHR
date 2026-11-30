@@ -26,10 +26,9 @@ def curve(p0,p1,p2,p3):
         result.append((u**3*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t**3*p3[0],u**3*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t**3*p3[1]))
     return result
 
-stroke([(39,126),(39,76)]+curve((39,76),(39,54),(73,54),(73,76))+[(73,126)])
-stroke(curve((73,76),(73,54),(107,54),(107,76))+[(107,126)])
-stroke([(124,44),(124,126)])
-stroke(curve((124,84),(124,62),(155,62),(155,84))+[(155,126)])
+# A crisp T monogram, shared by every TGTHR install surface.
+stroke([(54,60),(138,60)])
+stroke([(96,60),(96,140)])
 for size in (192,512):
     image.resize((size,size),Image.Resampling.LANCZOS).save(root/f"web/assets/icon-{size}.png")
 image.resize((1024,1024),Image.Resampling.LANCZOS).save(root/"native/ios/Resources/AppIcon.png")
