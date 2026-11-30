@@ -25,6 +25,7 @@ jobs:
       - run: bash scripts/flutter.sh pub get
       - run: bash scripts/flutter.sh analyze
       - run: bash scripts/flutter.sh test
+      - run: node --test tests/web-cache.test.mjs
       # Linux renders of mismatched screenshots; *_testImage.png files can replace the baselines.
       - if: failure()
         uses: actions/upload-artifact@v7
@@ -33,10 +34,11 @@ jobs:
           path: app/test/failures
           if-no-files-found: ignore
       - run: bash scripts/flutter.sh build web --release --no-web-resources-cdn
+      - run: python3 scripts/package-flutter-web.py
       - uses: actions/upload-artifact@v7
         with:
           name: flutter-web
-          path: app/build/web
+          path: dist
 
   rules:
     runs-on: ubuntu-latest

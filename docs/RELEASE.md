@@ -2,6 +2,12 @@
 
 Live app: https://meethalfway-2026-e43ca6.web.app/
 
+## Web update fix
+
+The web shell now loads its Flutter runtime, images and fonts from content-addressed release URLs. Previously a returning browser could combine the current HTML with an older cached `main.dart.js` or brand asset at the same URL. Mutable Hosting files now require revalidation; immutable release assets have their own URLs. The service worker reads only its current shell cache, refreshes navigation documents, and preserves model caches when removing older app shells.
+
+Verified with a real Chromium session: seeded an obsolete cached script, reproduced its reuse, upgraded without clearing storage, and confirmed the current runtime loaded. An account-storage marker and a model-cache fixture survived; offline reload also passed. Desktop and phone-sized screenshots were reviewed against the shared Flutter design. Five automated cache regression checks pass. CI packages the same versioned web output used for Hosting. This changes web delivery only; the installed 0.4.3/build 8 native apps remain the matching application release.
+
 The shared app now follows the supplied TGTHR bird logo: navy text, violet primary controls, navy/violet/magenta navigation, white/lavender cards, cyan and pink participant accents, and green confirmation states. The bird appears in the header and home hero. App, PWA, favicon and launch icons use the original complete logo and wordmark, deterministically resized with white safe-area padding. No original logo pixels were retouched. A separate transparent bird was prepared with the built-in imagegen tool for the interface; asset paths and its exact extraction prompt are documented in `web/assets/brand/README.md`.
 
 The web release is deployed. Twelve live files, including both logo assets and the updated app icon, match the local release's SHA-256 hashes. The original full logo source matches the user-supplied file byte for byte.

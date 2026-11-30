@@ -31,9 +31,12 @@
 <body>
   <div id="loading" role="status"><img src="assets/assets/brand/tgthr-logo.jpg" width="144" height="144" alt="TGTHR logo"><p>Making room for everyone.</p></div>
   <script>
+    // package-flutter-web.py sets this to the content-addressed runtime path.
+    window.tgthrReleaseBase = '';
     window.addEventListener('flutter-first-frame',()=>document.getElementById('loading')?.remove());
     if('serviceWorker' in navigator){window.addEventListener('load',()=>{
-      navigator.serviceWorker.register('sw.js').catch(()=>{});
+      navigator.serviceWorker.register('sw.js', {updateViaCache:'none'})
+        .then(registration=>registration.update()).catch(()=>{});
     });}
   </script>
   <script src="flutter_bootstrap.js" async></script>

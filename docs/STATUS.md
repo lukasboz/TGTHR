@@ -6,6 +6,8 @@ The canonical Flutter app is `app/`. The implementation is published on
 [`main`](https://github.com/lukasboz/HybridAILarp).
 The web app is deployed at https://meethalfway-2026-e43ca6.web.app/.
 
+Web runtime files now use content-addressed release URLs, so a returning browser cannot substitute an older cached script, font or logo. The stale-cache upgrade and offline reload were verified in Chromium while retaining account-storage and model-cache fixtures. Desktop and phone-sized web renders match the shared application design.
+
 ## Current design
 
 The supplied bird logo defines the new navy/violet/magenta/cyan/green palette. The original full logo is used for platform icons; an extracted transparent bird appears in the header and photo orbit. Active navigation uses a vivid gradient, surfaces are white/lavender, and confirmations are green. Phone and desktop baselines and small-screen/enlarged-text checks pass.
