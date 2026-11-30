@@ -40,7 +40,8 @@ The web build is packaged in `dist/`, retaining the existing Firebase Hosting ta
   revision-bound voting and unanimous confirmation.
 - Live Firestore rooms, expiring/revocable invitation links, host transfer,
   leave/remove/delete flows, display-name changes and editable host activities.
-- Optional **on-device note drafting**: downloadable Qwen3 0.6B on ARM64 Android
+- **Firebase device AI**: Gemini Nano through Firebase AI Logic on supported desktop Chrome and Android, with a device-only mode and explicit setup.
+- Optional portable **on-device note drafting**: downloadable Qwen3 0.6B on ARM64 Android
   and iOS; a Gemma 4 E2B web build on capable WebGPU browsers. Download progress,
   cancellation, removal and capability messages are included. Notes never fall
   back to cloud automatically. Manual preferences remain available.

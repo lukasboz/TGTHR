@@ -8,7 +8,7 @@ The official deadline is **November 30 at 2 p.m. Pacific / 5 p.m. Eastern**. Sub
 2. In Preferences, leave **Use Firebase device AI** enabled, choose **Prepare device AI**, and finish the model setup before recording. Test a real draft and check its on-device Firebase AI Logic receipt. Desktop Chrome needs its Prompt API, compatible hardware, sufficient storage and a downloaded Gemini Nano model. See [Chrome setup and requirements](https://developer.chrome.com/docs/ai/prompt-api). Android uses the system Gemini Nano model on supported hardware. Unsupported devices clearly offer manual controls or an explicitly selected portable model.
 3. The connected iPhone 13 does not support Apple Intelligence. It can demonstrate the same planning UI, cloud AI and shared room. Its optional Qwen model is a portable LiteRT model, **not** Firebase local inference. Do not label that footage as Apple Foundation Models or use it as evidence for the iOS-specific local-model requirement.
 4. Use a future date, e.g. December 5, 2026. Create a live plan called “Saturday, sorted” as Alex. Join its invitation in the other browser as Maya. Use Toronto sample activities and label them as sample data. Keep sample people separate from real cross-device participation.
-5. Prepare this note: “I’m near the Annex, can spend up to $20, prefer art or coffee, and can travel 30 minutes by transit. A quiet indoor place between 2 and 6 works.” Review the resulting card; AI output is never automatically approved.
+5. Prepare this note: “I’m near the Annex, can spend up to $20, prefer art or coffee, and can travel 30 minutes by transit. A quiet indoor place between 2 and 6 works.” Review the resulting card; AI output is never automatically approved. Receipts are under **Privacy → AI in this session** (on a phone, **More → Privacy**); capture a short receipt insert after each successful request.
 6. Turn on Do Not Disturb, close private tabs, hide bookmarks, set browser zoom to 100%, and use a 1920×1080 recording canvas. Record the iPhone in portrait separately and insert a short clearly labelled clip. Finish downloads, permission prompts and account setup before the take.
 
 ## A 2:50 recording and narration
@@ -28,7 +28,7 @@ Record the real app first and narrate afterward. Keep roughly 320–360 spoken w
 
 ## Recording tools
 
-On Linux, OBS Studio can capture the application window with a 1920×1080 canvas, 30 fps and microphone audio. Record to MKV, then use OBS File → Remux Recordings to create an MP4. The iPhone’s built-in Screen Recording control can capture its app clip; enable its microphone only if needed. A full desktop recording with a short phone insert is easier to follow than filming a monitor with another phone.
+On Linux, [OBS Studio](https://obsproject.com/kb/quick-start-guide) can capture the application window with a 1920×1080 canvas, 30 fps and microphone audio. Record to MKV, then use OBS File → Remux Recordings to create an MP4. The iPhone’s [built-in Screen Recording control](https://support.apple.com/guide/iphone/iph52f6e1987/ios) can capture its app clip; enable its microphone only if needed. A full desktop recording with a short phone insert is easier to follow than filming a monitor with another phone.
 
 ## Submit
 

@@ -1,3 +1,21 @@
+# Submission release verification — November 30, 2026
+
+Source: `f7c69b6a7ae167eb50996d585e5d15591d00e785` · v0.4.1/build 6.
+
+- Flutter analysis: no issues.
+- Flutter tests: **38/38 passed**, including cloud-consent controls, proposal/voting/confirmation, planner contracts, four Firebase local-draft privacy/validation/cancellation checks, and reviewed screenshot comparisons. The final run compared existing baselines without regenerating them.
+- Firestore emulator authorization suite: **13/13 passed**. Expected denials include rule evaluation-limit messages; the asserted allowed operations and all negative cases passed.
+- Signed Android ARM64 APK and AAB: built as v0.4.1/build 6. APK signature and installed ABI/minimum OS metadata verified; private release-signing identity preserved. Package checksums are in `artifacts/android/release.json`.
+- Flutter web release: compiled, packaged and deployed with Auth, Firestore rules/indexes and Remote Config. Eight production files were read back with HTTP 200 and exact SHA-256 matches: app HTML/JavaScript, device-AI bridge, bootstrap, offline worker, app/release metadata and Android app-link document. Local machine-readable evidence is `.cache/submission-hosting-verification.json`.
+- **User-confirmed live inference:** the user prepared Firebase device AI and obtained a draft in desktop Chrome on the deployed app. The user also confirmed a cloud draft and model receipt after approving disclosure. This is user-reported runtime evidence; no direct browser walkthrough was available in this agent environment.
+- Native Android Firebase AI Logic bridge compiles with its supported on-device SDK. Its `ONLY_ON_DEVICE` mode cannot silently route private prompts to a cloud model. No Android phone was connected during the build checks.
+- The connected iPhone is an iPhone 13 on iOS 26.5. It does not support Apple Intelligence. Its portable Qwen/LiteRT option is distinct from Firebase local inference. The hosted Mac job and final install result are recorded in RELEASE.md.
+- Hosted clean-run checks: **all four jobs passed** (verification/web, rules, Android and iOS): https://github.com/lukasboz/HybridAILarp/actions/runs/46460419440 . The iOS artifact digest matched GitHub, and 0.4.1/build 6 was signed locally and successfully installed/verified on the connected iPhone. Its initial expired-device provisioning conflict resolved on retry. Automated launch returned an iOS debugserver error; manual startup confirmation is recorded in RELEASE.md.
+
+The remaining sections are historical records of earlier releases, not current failures or claims about the new source.
+
+---
+
 # v0.4 implementation and release — November 24, 2026
 
 No tests were written or updated for this implementation pass, as requested. Existing test files and visual baselines were left unchanged. Local functional suites were not run; publishing the branch triggered the pre-existing CI workflow. The historical results below apply to the earlier application.

@@ -1,16 +1,16 @@
 # Project status
 
-_As of November 24, 2026 · version 0.4.0 (build 5)_
+_As of November 30, 2026 · version 0.4.1 (build 6)_
 
 The canonical Flutter app is `app/`. The implementation is published on
-[`codex/complete-hybrid-experience`](https://github.com/lukasboz/HybridAILarp/tree/codex/complete-hybrid-experience).
+[`main`](https://github.com/lukasboz/HybridAILarp).
 The web app is deployed at https://meethalfway-2026-e43ca6.web.app/.
 
 ## Implemented
 
 | Area | Current behavior |
 | --- | --- |
-| Local AI | Opt-in Qwen3 0.6B download (~345 MB) on ARM64 Android/iOS through LiteRT-LM; dedicated Gemma 4 E2B browser model (~2 GB) through WebGPU. Download progress, cancellation/removal, capability messages, strict card validation and local receipts. No automatic cloud fallback. |
+| Local AI | Firebase AI Logic device-only Gemini Nano drafting on supported desktop Chrome and Android. Explicit portable alternative: opt-in Qwen3 0.6B download (~345 MB) on ARM64 Android/iOS through LiteRT-LM; dedicated Gemma 4 E2B browser model (~2 GB) through WebGPU. Download progress, cancellation/removal, capability messages, strict card validation and local receipts. No automatic cloud fallback. |
 | Cloud AI | Separately consented Firebase AI Logic drafting and shortlist explanations, bounded primary/fallback requests and model receipts. Manual controls work independently. |
 | Accounts | Anonymous participation, email/password linking, existing-account login/recovery, proof of both identities before guest membership migration, private profile sync, export and deletion of private/social data. |
 | Lifecycle | Edit title/date/options/name, leave/remove members, transfer host, revoke invitation links, resume interrupted room deletion and reopen decisions after shared changes. |
@@ -32,8 +32,7 @@ Signed Android artifacts are in `artifacts/android/`. Spark Hosting rejects APK
 files, so installable binaries are kept outside Hosting. App Distribution upload
 is prepared but requires the owner's initial console onboarding.
 
-The Mac CI build passed. Its verified unsigned iOS app is prepared locally at `artifacts/ios/Runner.app`, with the configured archive and installation steps in [release handoff](RELEASE.md). Physical-device operation is not claimed from a
-successful compilation.
+All four clean-run CI jobs passed. The matching 0.4.1/build 6 Mac artifact was checksum-verified, signed locally and successfully installed/verified on the connected iPhone 13. Details are recorded in [release handoff](RELEASE.md). The user confirmed successful Firebase device and cloud AI drafts on the deployed desktop app. The connected iPhone 13 uses the portable local option; it does not support Apple Intelligence.
 
 ## Human-only activation
 
@@ -42,24 +41,17 @@ successful compilation.
   without adding recipients. Tester selection/invitations remain owner choices.
 - Back up `.cache/signing/` and `app/android/key.properties` securely. These
   private files are ignored and never uploaded through source control.
-- Connect/unlock a paired iPhone for local signing/install, or supply an Apple
-  distribution team/profile for TestFlight/App Store, universal links and APNs.
+- The connected iPhone has been updated. Future free-provisioned installs need the paired device and may need certificate/profile renewal. TestFlight/App Store, universal links and APNs need the matching distribution team/profile.
 - Complete store enrollment, production attestation/provider requirements and
   any required terms. For background push only, opt into billing, provision
   credentials, deploy the optional backend and enable its client flag.
-- Review the published branch. The connected GitHub integration cannot open a
-  PR (HTTP 403), and browser access is unavailable. Source publication itself
-  succeeded through the existing SSH identity.
+- Source and clean-run status are linked from the release handoff. The final code is public. Use the matching release when following the recording guide.
 
 ## Scope and verification boundary
 
-No tests or golden baselines were written or changed. Local analysis and release
-compilation passed. The existing CI workflow ran its existing suites: rules
-passed; the old Flutter widget/golden checks include stale selectors/baselines
-and missing plugin mocks. Their update is deferred as requested; see
-[verification](VERIFICATION.md) for exact results.
+Flutter static analysis, all 38 Flutter tests and all 13 authorization tests pass. UI plugin mocks and cloud-consent selectors were repaired, and desktop/phone baselines were visually reviewed and compared successfully. Private-field rejection, invalid input and cancelled Firebase local drafts have focused regression checks. Eight live Hosting files matched the release exactly. See [verification](VERIFICATION.md) for evidence and the [recording guide](HACKATHON.md) for the three-minute submission.
 
-New device flows and actual local inference have not been exercised on hardware.
+The user confirmed real Firebase local and cloud drafts in the deployed desktop app. Compilation does not establish behavior on unsupported or unconnected hardware.
 The region remains Toronto. Independent venue verification, commercial provider
 contracts, bookings, payments, contact imports and chat are separate product
 choices, not unfinished dependencies of this planning experience.

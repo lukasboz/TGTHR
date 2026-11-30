@@ -10,6 +10,9 @@ if ! command -v xtool >/dev/null || ! command -v idevice_id >/dev/null; then
   echo 'Install/configure xtool and libimobiledevice before running this helper.' >&2
   exit 1
 fi
+# AppImage's ordinary FUSE mount is unavailable in some Linux task shells.
+# Extract to a temporary directory instead; non-AppImage xtool builds ignore it.
+export APPIMAGE_EXTRACT_AND_RUN="${APPIMAGE_EXTRACT_AND_RUN:-1}"
 mapfile -t iphone_devices < <(idevice_id -l)
 iphone_id="${IOS_DEVICE_ID:-}"
 if [[ -z "$iphone_id" ]]; then
