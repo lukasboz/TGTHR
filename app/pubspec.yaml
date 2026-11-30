@@ -1,7 +1,7 @@
 name: meet_halfway
 description: General group plans, with one shared Flutter interface.
 publish_to: none
-version: 0.4.0+5
+version: 0.4.1+6
 
 environment:
   sdk: ^3.14.0

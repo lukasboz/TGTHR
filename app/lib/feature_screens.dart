@@ -113,6 +113,16 @@ class _LocalAIPanelState extends State<LocalAIPanel> {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 10),
+            if (ai.canChooseProvider)
+              SwitchListTile.adaptive(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Use Firebase device AI'),
+                subtitle: const Text(
+                  'Switch off to choose the portable downloaded model.',
+                ),
+                value: ai.useFirebase,
+                onChanged: ai.working ? null : ai.selectFirebase,
+              ),
             Text(
               ai.unavailableReason ??
                   '${ai.modelName} · ${ai.installed ? "Downloaded" : "Optional download"}',
@@ -157,9 +167,9 @@ class _LocalAIPanelState extends State<LocalAIPanel> {
                   onPressed: () async {
                     final agreed = await confirmAction(
                       context,
-                      'Download ${ai.modelName}?',
+                      'Prepare ${ai.modelName}?',
                       ai.downloadDescription,
-                      'Download model',
+                      'Prepare model',
                     );
                     if (!agreed || !context.mounted) return;
                     try {
@@ -172,12 +182,18 @@ class _LocalAIPanelState extends State<LocalAIPanel> {
                       }
                     }
                   },
-                  label: const Text('Download local AI'),
+                  label: Text(
+                    ai.useFirebase ? 'Prepare device AI' : 'Download local AI',
+                  ),
                 )
               else
                 OutlinedButton(
                   onPressed: () => perform(context, widget.store, ai.remove),
-                  child: const Text('Remove downloaded model'),
+                  child: Text(
+                    ai.useFirebase
+                        ? 'Release device AI'
+                        : 'Remove downloaded model',
+                  ),
                 ),
             ],
           ],

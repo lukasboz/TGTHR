@@ -11,6 +11,8 @@ npm run build
 npm run preview
 ```
 
+The default device-AI option uses Gemini Nano through Firebase AI Logic in `ONLY_ON_DEVICE` mode. It requires desktop Chrome with the Prompt API and a prepared browser-managed model. The explicit portable alternative uses LiteRT/Gemma and is not Firebase local inference.
+
 The release is packaged in `dist/`. Its versioned `sw.js` caches the app shell
 after the first online visit. The downloaded model is stored separately by
 Flutter Edge AI. Preparing a local model needs a secure WebGPU browser and about
@@ -29,6 +31,8 @@ worker, separate from the offline shell worker. The web engine is pinned to
 ```sh
 npm run build:android
 ```
+
+Firebase device AI uses the native Firebase AI Logic SDK and system Gemini Nano when supported. A method channel invokes only `ONLY_ON_DEVICE` inference; unavailable hardware offers the explicit portable alternative.
 
 The current local-runtime build targets ARM64 Android 11+ (`minSdk 30`). Its
 Qwen3 0.6B download is about 345 MB and uses the conservative CPU backend. APK:
@@ -78,8 +82,4 @@ manifests/entitlements when changing the Hosting URL.
 
 ## Build and verification boundary
 
-This pass checks Dart analysis and compilation, not functional behavior. Tests,
-new screenshots/goldens, model-quality measurements, offline reloads, browser
-and phone permissions, real link verification, cross-device consensus and store
-submission remain for the later testing/activation phase. Do not infer physical
-platform verification from widget renderer tests or historical v0.2 results.
+The submission pass checks Flutter analysis, 38 tests, reviewed visual baselines and 13 emulator authorization tests. Release compilation and physical installation are recorded in RELEASE.md. Model-quality measurements and successful Firebase local inference still require compatible hardware; no successful model response is inferred from mocked tests or compilation. Store releases are outside the direct-install distribution selected for this submission.

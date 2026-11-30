@@ -75,7 +75,7 @@ class MeetStore extends ChangeNotifier {
   final Experience data;
   final SharedPreferences preferences;
   final FirebaseService cloud;
-  late final LocalAI localAI = LocalAI();
+  late final LocalAI localAI = LocalAI(config: cloud.config);
   late final DiscoveryService discovery = DiscoveryService(preferences);
   late final NotificationService notifications = NotificationService(
     cloud,

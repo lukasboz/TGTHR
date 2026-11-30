@@ -4,13 +4,13 @@
 
 MeetHalfway helps a group choose an activity that respects everyone’s budget, travel limit, availability and interests. Its visual reference is [Yumi’s web dashboard](https://www.aarushagarwal.dev/projects/Yumi): a pale-blue canvas, translucent navigation, ice-blue glass orb, activity-photo orbit and floating composer.
 
-The canonical application is **[`app/`](app/)**. All three platforms use the same Dart widgets, bundled Inter fonts, icons, photos, controls and planner. Layout changes depend on viewport size, not operating system. Phone navigation becomes a sidebar at 760 logical pixels. Optional downloaded models draft preferences on the device. Cloud preference drafting and shortlist explanations require separate, explicit consent.
+The canonical application is **[`app/`](app/)**. All three platforms use the same Dart widgets, bundled Inter fonts, icons, photos, controls and planner. Layout changes depend on viewport size, not operating system. Phone navigation becomes a sidebar at 760 logical pixels. Firebase AI Logic drafts preferences with Gemini Nano on supported desktop Chrome and Android devices. Optional portable downloaded models serve other devices. Cloud preference drafting and shortlist explanations require separate, explicit consent.
 
 Live web app: https://meethalfway-2026-e43ca6.web.app/
 
 Signed Android 11+ / ARM64 APK and AAB: `artifacts/android/`. Firebase App Distribution is used for prerelease uploads; Spark Hosting does not allow APK hosting.
 
-See [release handoff](docs/RELEASE.md) for signed artifacts, deployment and remaining account/access requirements.
+See [release handoff](docs/RELEASE.md) for signed artifacts and deployment. The [demo recording guide](docs/HACKATHON.md) contains a 2:50 script, preparation steps and submission requirements.
 
 ## Run
 
@@ -64,8 +64,7 @@ The bundled twelve Toronto activities remain **sample data**. Place search is
 real OSM data; prices, opening windows, quietness and access are host-reviewed,
 not live commercial availability. The host explicitly chooses estimates or fresh sourced travel. Automatic bookings and payments are outside this product.
 
-This is the **v0.4.0 implementation pass**. Tests and physical-device verification
-of these additions are deferred; historical v0.2 results do not validate them.
+This is **v0.4.1 (build 6)**. Flutter analysis, all 38 Flutter tests and all 13 Firestore authorization tests pass. Desktop and phone visual baselines have been reviewed. Actual model inference requires compatible hardware and is distinct from compilation and mocked tests.
 See [current status](docs/STATUS.md) and [platform setup](docs/PLATFORMS.md).
 
 ## Firebase

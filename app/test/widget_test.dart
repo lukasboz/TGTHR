@@ -46,6 +46,24 @@ void main() {
     )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
   });
   setUp(() async {
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('com.llfbandit.app_links/methods'),
+      (_) async => null,
+    );
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('com.llfbandit.app_links/events'),
+      (_) async => null,
+    );
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('dev.fluttercommunity.plus/connectivity'),
+      (_) async => ['wifi'],
+    );
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('dev.fluttercommunity.plus/connectivity_status'),
+      (_) async => null,
+    );
     SharedPreferences.setMockInitialValues({});
     cloud = RecordingCloud();
     final data = Experience.fromJson(
@@ -152,14 +170,14 @@ void main() {
         find.byKey(const Key('preference-note')),
         'PRIVATE_CANARY_918273',
       );
-      await tester.ensureVisible(find.text('Draft with AI'));
-      await tester.tap(find.text('Draft with AI'));
+      await tester.ensureVisible(find.text('Draft with cloud AI'));
+      await tester.tap(find.text('Draft with cloud AI'));
       await tester.pumpAndSettle();
       expect(cloud.extractions, 0);
       await tester.tap(find.text('Keep editing'));
       await tester.pumpAndSettle();
       expect(cloud.extractions, 0);
-      await tester.tap(find.text('Draft with AI'));
+      await tester.tap(find.text('Draft with cloud AI'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Send and draft'));
       await tester.pumpAndSettle();
