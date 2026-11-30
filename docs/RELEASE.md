@@ -1,3 +1,21 @@
+# TGTHR 0.4.3 — bird-logo design
+
+Live app: https://meethalfway-2026-e43ca6.web.app/
+
+The shared app now follows the supplied TGTHR bird logo: navy text, violet primary controls, navy/violet/magenta navigation, white/lavender cards, cyan and pink participant accents, and green confirmation states. The bird appears in the header and home hero. App, PWA, favicon and launch icons use the original complete logo and wordmark, deterministically resized with white safe-area padding. No original logo pixels were retouched. A separate transparent bird was prepared with the built-in imagegen tool for the interface; asset paths and its exact extraction prompt are documented in `web/assets/brand/README.md`.
+
+The web release is deployed. Twelve live files, including both logo assets and the updated app icon, match the local release's SHA-256 hashes. The original full logo source matches the user-supplied file byte for byte.
+
+Signed Android files are `artifacts/android/TGTHR-0.4.3+8.apk` and `artifacts/android/TGTHR-0.4.3+8.aab`. Signature details and checksums are in `artifacts/android/release.json`; the package still uses the original app ID and signing identity.
+
+The matching [clean-run workflow](https://github.com/lukasboz/HybridAILarp/actions/runs/46478765445) builds the iPhone release from `c50b01e098a4248a4afa50268ba8e32940bc45e9`. All four CI jobs passed. Artifact `15407277213` matched GitHub’s published SHA-256 (`69dba3302042c51220835441de064e57dc46a3dc33bba47e8af61b9f84ebea58`). Version 0.4.3/build 8 and the bundled original logo were verified in the app package. **The redesigned 0.4.3/build 8 app was signed locally and installed/verified successfully on the connected iPhone 13.** Current app: `artifacts/ios/Runner.app` → `v0.4.3/Runner.app`. Previous versions are preserved; installation metadata is in `artifacts/ios/release-0.4.3.json`.
+
+Flutter analysis, all 38 Flutter tests and 17 legacy domain/interface checks pass. Phone and desktop screenshots were visually reviewed; the checked text/background pairs meet at least 4.5:1. App identities, accounts, plans and installed models are preserved. The [demo recording guide](HACKATHON.md) continues to apply to this release.
+
+Earlier release handoffs follow.
+
+---
+
 # TGTHR 0.4.2 — renamed release
 
 Live app: https://meethalfway-2026-e43ca6.web.app/

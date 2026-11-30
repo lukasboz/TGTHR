@@ -1,3 +1,18 @@
+# Bird-logo design — November 30, 2026
+
+TGTHR 0.4.3/build 8 adopts the supplied logo and feather palette throughout the shared Flutter interface. The full original logo is preserved for platform/PWA icons, and an imagegen-prepared transparent bird is used in the header and hero. `web/assets/brand/README.md` records the sources and exact extraction prompt.
+
+- Flutter analysis: no issues. All **38 Flutter tests** pass against reviewed phone and desktop screenshots without regenerating baselines in the final run.
+- Legacy domain/interface checks: **17 passed**; 13 emulator-only checks are skipped in that command. No authorization rules changed in this design release.
+- Contrast: navy body text 15.34:1, secondary text 6.92:1, muted text 6.12:1. White text on the navigation gradient endpoints ranges from 5.87:1 to 15.09:1. Green confirmation labels on their pale-green surface are 4.55:1.
+- Supplied full logo resized for Android, iOS, PWA, favicon and launch assets; generated transparent bird has genuine alpha.
+- Local web release and signed ARM64 Android APK/AAB builds succeed. Runtime/deployment evidence is recorded in RELEASE.md after installation.
+- Clean CI: **all four jobs passed** in https://github.com/lukasboz/HybridAILarp/actions/runs/46478765445 for source `c50b01e098a4248a4afa50268ba8e32940bc45e9`. The iOS artifact matched GitHub’s published digest, its bundled original logo matched the source, and the redesigned 0.4.3/build 8 app was signed and installed/verified successfully on the connected iPhone. Twelve production files matched the local release exactly.
+
+Earlier release evidence follows.
+
+---
+
 # TGTHR rename — November 30, 2026
 
 Version 0.4.2/build 7 renames the Flutter interface, browser title/splash/PWA metadata, Android/iOS install labels, legacy interfaces, app icons, invitations, exports, notification title and documentation. Firebase project/app display names and account-email sender names were changed to TGTHR and read back successfully. The underlying project/app IDs, links, calendar event UIDs, signing key and saved-data keys are preserved for compatibility.

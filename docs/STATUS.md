@@ -1,10 +1,14 @@
 # Project status
 
-_As of November 30, 2026 · version 0.4.2 (build 7)_
+_As of November 30, 2026 · version 0.4.3 (build 8)_
 
 The canonical Flutter app is `app/`. The implementation is published on
 [`main`](https://github.com/lukasboz/HybridAILarp).
 The web app is deployed at https://meethalfway-2026-e43ca6.web.app/.
+
+## Current design
+
+The supplied bird logo defines the new navy/violet/magenta/cyan/green palette. The original full logo is used for platform icons; an extracted transparent bird appears in the header and photo orbit. Active navigation uses a vivid gradient, surfaces are white/lavender, and confirmations are green. Phone and desktop baselines and small-screen/enlarged-text checks pass.
 
 ## Implemented
 
@@ -25,13 +29,13 @@ The web app is deployed at https://meethalfway-2026-e43ca6.web.app/.
 ## Deployed and built
 
 Email/password Auth, Firestore rules/indexes, Remote Config and Flutter Hosting
-are deployed. Ten hosted release files, including TGTHR PWA metadata and icons, were read back and matched the local release. The Android label, version and signing identity were verified.
+are deployed. Twelve hosted release files, including both supplied-logo assets, the new icon and compiled design, were read back and matched the local release. The original logo source is preserved byte for byte. The Android label, version and signing identity were verified.
 
 Signed Android artifacts are in `artifacts/android/`. Spark Hosting rejects APK
 files, so installable binaries are kept outside Hosting. App Distribution upload
 is prepared but requires the owner's initial console onboarding.
 
-All four clean-run CI jobs passed. The TGTHR 0.4.2/build 7 Mac artifact was checksum-verified, signed locally and successfully installed/verified on the connected iPhone 13. Firebase project/app display names and account-email sender names also read back as TGTHR. Details are recorded in [release handoff](RELEASE.md). The user confirmed successful Firebase device and cloud AI drafts on the deployed desktop app. The connected iPhone 13 uses the portable local option; it does not support Apple Intelligence.
+All four clean-run CI jobs passed. The TGTHR 0.4.3/build 8 Mac artifact was checksum-verified, signed locally and successfully installed/verified on the connected iPhone 13. Firebase project/app display names and account-email sender names also read back as TGTHR. Details are recorded in [release handoff](RELEASE.md). The user confirmed successful Firebase device and cloud AI drafts on the deployed desktop app. The connected iPhone 13 uses the portable local option; it does not support Apple Intelligence.
 
 ## Human-only activation
 
