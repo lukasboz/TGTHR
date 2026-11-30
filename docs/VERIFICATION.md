@@ -1,4 +1,12 @@
-# Bird-logo design — November 30, 2026
+# Final submission verification — November 30, 2026
+
+- Flutter analysis passed with no issues. All **45 Flutter tests**, **13 Firestore emulator authorization tests** and **5 web cache tests** passed. Tests cover draft consent and review, ranking, voting, confirmation, calendar export and browser release upgrades.
+- The release web build compiled and packaged from a fresh tracked-source archive without Firebase client configuration. Both that build and the hosted app opened the three-person sample room in Chromium. The hosted app shell, compiled JS, device AI bridge and intro matched their packaged files.
+- The latest application source change passed the web, Firestore, Android and iOS jobs. [GitHub Actions run](https://github.com/lukasboz/TGTHR/actions/runs/46491882219)
+- The user confirmed device inference and a cloud draft in desktop Chrome on the deployed app earlier in the release. Later browser QA exercised a real cloud draft, confirmed its responding model, and verified that a stalled request leaves a retryable error.
+- The current web release opens the generated draft automatically and includes the hosted demo intro. The signed Android and installed iPhone builds were produced from the earlier v0.4.3 bird-logo revision below. [Release handoff](RELEASE.md) · [Submission and judge walkthrough](SUBMISSION.md)
+
+## Bird-logo design build
 
 TGTHR 0.4.3/build 8 adopts the supplied logo and feather palette throughout the shared Flutter interface. The full original logo is preserved for platform/PWA icons, and an imagegen-prepared transparent bird is used in the header and hero. `web/assets/brand/README.md` records the sources and exact extraction prompt.
 

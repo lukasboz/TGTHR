@@ -3,7 +3,7 @@
 _As of November 30, 2026 · version 0.4.3 (build 8)_
 
 The canonical Flutter app is `app/`. The implementation is published on
-[`main`](https://github.com/lukasboz/HybridAILarp).
+[`main`](https://github.com/lukasboz/TGTHR).
 The web app is deployed at https://meethalfway-2026-e43ca6.web.app/.
 
 Cloud drafting now uses the verified faster `gemini-3.5-flash-lite` model first. The deployed web client bounds connection/model waits, preserves unsent notes on failure, and shows a persistent retryable error. A successful draft immediately opens a review of all generated preferences, with explicit edit/save actions and a retained draft preview in the editor. Browser QA verified real generation and recovery from deliberately stalled requests. Flutter analysis and all 45 tests pass. See [release details](RELEASE.md).
@@ -32,14 +32,13 @@ The supplied bird logo defines the new navy/violet/magenta/cyan/green palette. T
 
 ## Deployed and built
 
-Email/password Auth, Firestore rules/indexes, Remote Config and Flutter Hosting
-are deployed. Twelve hosted release files, including both supplied-logo assets, the new icon and compiled design, were read back and matched the local release. The original logo source is preserved byte for byte. The Android label, version and signing identity were verified.
+Email/password Auth, Firestore rules and indexes, Remote Config and Flutter Hosting are deployed. The current web runtime adds immediate draft review and the separately hosted demo intro to the bird-logo release. Hosted files were checked against the packaged outputs. The Android label, version and signing identity were verified.
 
 Signed Android artifacts are in `artifacts/android/`. Spark Hosting rejects APK
 files, so installable binaries are kept outside Hosting. App Distribution upload
 is prepared but requires the owner's initial console onboarding.
 
-All four clean-run CI jobs passed. The TGTHR 0.4.3/build 8 Mac artifact was checksum-verified, signed locally and successfully installed/verified on the connected iPhone 13. Firebase project/app display names and account-email sender names also read back as TGTHR. Details are recorded in [release handoff](RELEASE.md). The user confirmed successful Firebase device and cloud AI drafts on the deployed desktop app. The connected iPhone 13 uses the portable local option; it does not support Apple Intelligence.
+All four clean-run CI jobs passed for the bird-logo revision. The TGTHR 0.4.3/build 8 Mac artifact was checksum-verified, signed locally and installed on the connected iPhone 13. Details are recorded in the [release handoff](RELEASE.md). The user confirmed successful Firebase device and cloud AI drafts on the deployed desktop app. The connected iPhone 13 can use the optional portable local model.
 
 ## Human-only activation
 
@@ -56,7 +55,7 @@ All four clean-run CI jobs passed. The TGTHR 0.4.3/build 8 Mac artifact was chec
 
 ## Scope and verification boundary
 
-Flutter static analysis, all 38 Flutter tests and all 13 authorization tests pass. UI plugin mocks and cloud-consent selectors were repaired, and desktop/phone baselines were visually reviewed and compared successfully. Private-field rejection, invalid input and cancelled Firebase local drafts have focused regression checks. Eight live Hosting files matched the release exactly. See [verification](VERIFICATION.md) for evidence and the [recording guide](HACKATHON.md) for the three-minute submission.
+Flutter static analysis, all 45 Flutter tests, all 13 authorization tests and all 5 web cache tests pass. See [verification](VERIFICATION.md) for evidence and the [submission guide](SUBMISSION.md) for the project description and judge walkthrough.
 
 The user confirmed real Firebase local and cloud drafts in the deployed desktop app. Compilation does not establish behavior on unsupported or unconnected hardware.
 The region remains Toronto. Independent venue verification, commercial provider

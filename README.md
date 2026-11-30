@@ -1,27 +1,29 @@
 # TGTHR
 
-**Good plans, together. One Flutter interface for web, Android and iOS.**
+**Find a plan your whole group can agree to.**
 
-TGTHR helps a group choose an activity that respects everyone’s budget, travel limit, availability and interests. Its colour palette and identity follow the supplied full-colour TGTHR bird: navy, violet, magenta, cyan, teal and green. Pale lavender surfaces, gradient navigation, coloured participant bubbles and a bird-centred photo orbit carry that identity across the app. The app icon uses the supplied full logo, including its wordmark.
+TGTHR helps friends choose an activity that respects everyone’s budget, travel limit, availability and interests. Write a private note, review the preference card it produces, and share only the card you approve. TGTHR filters out activities that miss anyone’s hard limits, ranks the remaining choices, and confirms a plan once everyone accepts it.
 
-The canonical application is **[`app/`](app/)**. All three platforms use the same Dart widgets, bundled Inter fonts, icons, photos, controls and planner. Layout changes depend on viewport size, not operating system. Phone navigation becomes a sidebar at 760 logical pixels. Firebase AI Logic drafts preferences with Gemini Nano on supported desktop Chrome and Android devices. Optional portable downloaded models serve other devices. Cloud preference drafting and shortlist explanations require separate, explicit consent.
+[Open the live app](https://meethalfway-2026-e43ca6.web.app/) · [Submission text and judging guide](docs/SUBMISSION.md) · [MIT license](LICENSE)
 
-Live web app: https://meethalfway-2026-e43ca6.web.app/
+## Try the submission
 
-Signed Android 11+ / ARM64 APK and AAB: `artifacts/android/`. Firebase App Distribution is used for prerelease uploads; Spark Hosting does not allow APK hosting.
+**#BuildHybridAI 2026 platform: Web (Chrome).** Use a compatible desktop Chrome browser for Firebase’s device model. **Discover → Explore a sample group** lets you try the planner, voting and calendar export immediately. For the AI flow, open **Preferences → Set up local AI → Prepare device AI**, then **Draft on this device** and review the generated card. For the cloud path, choose **Draft with cloud AI → Send and draft**. Check **Privacy → AI in this session** for the receipt.
 
-See [release handoff](docs/RELEASE.md) for signed artifacts and deployment. The [demo recording guide](docs/HACKATHON.md) contains a 2:50 script, preparation steps and submission requirements.
+The [Chrome bridge](app/web/firebase-local-ai.js) imports Firebase AI Logic, sets `ONLY_ON_DEVICE`, calls `generateContent`, and checks that the response came from the device. The [shared Flutter service](app/lib/firebase_service.dart) calls Firebase AI Logic for approved cloud drafts and explanations. [What we built during the contest](docs/SUBMISSION.md#what-we-built-during-the-submission-period) lists the work and how to verify it.
+
+The shared Flutter app also builds for Android and iOS. The [release handoff](docs/RELEASE.md) records direct-install builds and device verification. The [recording guide](docs/HACKATHON.md) covers the full demo and the separate [five-second intro](https://meethalfway-2026-e43ca6.web.app/demo/intro/).
 
 ## Run
 
-Use Flutter **3.50.1** (Dart 3.14), Python 3, and Java 21 plus an Android SDK for Android builds. The workspace’s Flutter, Java and Android tools are installed under ignored `.cache/`; the wrapper detects these, or uses Flutter on PATH.
+Use Flutter **3.50.1** (Dart 3.14) and Python 3. For Android, install Java 21 and the Android SDK. For the Node commands, use Node.js **24.12 or later**. The wrapper uses the SDK on PATH or a local SDK in `.cache/`.
 
 ```sh
 bash scripts/flutter.sh pub get
 bash scripts/flutter.sh run -d web-server --web-hostname 0.0.0.0 --web-port 4173
 ```
 
-Open http://127.0.0.1:4173. Manual preferences, sample people and local plans work without Firebase configuration. Changes made in the old HTML/native implementations are not automatically imported into Flutter’s separate local storage.
+Open http://127.0.0.1:4173. Manual preferences, the sample group and local plans work from a clean clone without Firebase credentials. Use the hosted app for Firebase AI and shared plans, or configure your own Firebase project using the instructions below.
 
 ```sh
 bash scripts/flutter.sh analyze
@@ -30,6 +32,8 @@ bash scripts/flutter.sh build web --release --no-web-resources-cdn
 python3 scripts/package-flutter-web.py
 bash scripts/flutter.sh build apk --debug --target-platform android-arm64
 ```
+
+Run `npm ci` and `npm run test:rules` with Java 21 to exercise Firestore authorization in the emulator. Run `node --test tests/web-cache.test.mjs` for the web caching checks.
 
 The web build is packaged in `dist/`, retaining the existing Firebase Hosting target. The APK is `app/build/app/outputs/flutter-apk/app-debug.apk`. Root `npm run dev`, `build`, `check`, `test` and `build:android` invoke these Flutter workflows. `npm run preview` serves a packaged build on port 4173.
 
@@ -65,14 +69,14 @@ The bundled twelve Toronto activities remain **sample data**. Place search is
 real OSM data; prices, opening windows, quietness and access are host-reviewed,
 not live commercial availability. The host explicitly chooses estimates or fresh sourced travel. Automatic bookings and payments are outside this product.
 
-This is **v0.4.3 (build 8)**. Flutter analysis, all 38 Flutter tests and all 13 Firestore authorization tests pass. Desktop and phone visual baselines have been reviewed. Actual model inference requires compatible hardware and is distinct from compilation and mocked tests.
+The submission is **v0.4.3 (build 8)**. The web release includes the latest cloud draft, review dialog, caching and demo-intro updates. The signed Android and installed iPhone builds were produced from the earlier bird-logo source revision. Flutter analysis, 45 Flutter tests, 13 Firestore authorization tests and 5 web cache tests pass. See [verification](docs/VERIFICATION.md) for runtime and build evidence.
 See [current status](docs/STATUS.md) and [platform setup](docs/PLATFORMS.md).
 
 ## Firebase
 
 `scripts/sync-flutter-assets.py` bundles public client configuration from the existing ignored web JSON, Android `google-services.json`, and iOS `GoogleService-Info.plist`. It generates ignored `app/assets/firebase.json`; source archives and CI builds without these files retain local/sample functionality.
 
-This checkout has authenticated Firebase access and the native client configurations have been retrieved through the official plugin into ignored files. Android uses `app.meethalfway.mobile`. Apple free provisioning prefixes the installed iPhone identifier, so a separate development iOS registration matches that signed identity. For another checkout, sign in and run `node scripts/fetch-firebase-configs.mjs --ios-bundle-id SIGNED_ID` to retrieve existing registrations. See [Flutter configuration and migration](docs/FLUTTER.md).
+To run against your own backend, register your Firebase apps, enable anonymous Auth (and email/password for account features), provision Firestore and Firebase AI Logic with the Gemini Developer API, and register your web domain and apps with App Check. The repo includes Firestore rules, indexes and Remote Config defaults. For a project you can administer with all three app registrations, sign in to the Firebase CLI and use `node scripts/fetch-firebase-configs.mjs --project YOUR_PROJECT_ID --ios-bundle-id SIGNED_ID` to fetch their public SDK configs. Set `appCheckSiteKey` in the generated web config to your web registration’s reCAPTCHA Enterprise site key. See [Flutter configuration and migration](docs/FLUTTER.md#existing-firebase-project).
 
 App Check’s production web key excludes localhost. Live AI on localhost needs a properly registered debug provider or a permitted HTTPS domain. Native debug App Check tokens must be registered privately. Never commit tokens or service-account credentials. No deployment or Firebase project changes are performed by the build.
 
@@ -88,7 +92,7 @@ Download and unpack it to `artifacts/ios/`, connect and unlock a paired iPhone, 
 - `app/android/`, `app/ios/`, `app/web/`: platform runners for that same UI.
 - `shared/`: source catalogue, design tokens and language-independent planner fixtures.
 - `scripts/flutter.sh`: asset synchronization and Flutter command wrapper.
-- `web/`, `native/`: retained legacy HTML, SwiftUI and Compose implementations for reference. They are not the Flutter app’s runtime.
-- `tests/`: legacy JavaScript/Swift contracts and Firestore rules tests. Use `npm run test:legacy` or `npm run test:rules` as appropriate.
+- `web/assets/`, `web/demo/`: source media shared with Flutter and the hosted recording intro. The legacy HTML, SwiftUI and Compose references live under `web/` and `native/`.
+- `app/test/`, `tests/`: Flutter, Firestore authorization, web caching and legacy contract tests.
 
 [Project status](docs/STATUS.md) · [Architecture](docs/ARCHITECTURE.md) · [Build platforms](docs/PLATFORMS.md) · [Verification](docs/VERIFICATION.md) · [Design sources](docs/DESIGN.md)

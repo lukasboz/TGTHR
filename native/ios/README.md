@@ -1,21 +1,18 @@
-# TGTHR for xtool
+# Legacy TGTHR SwiftUI prototype
 
-This is a native SwiftUI application packaged with SwiftPM for xtool. The source
-archive includes the catalogue, photographs and Inter fonts in `Resources/Shared`
-and `Resources/Fonts`. On a configured xtool Linux host, build and install with:
+The submission’s iPhone app is the shared Flutter app in [app/](../../app/). Use the [iOS build and install guide](../../docs/PLATFORMS.md#ios) and the [release handoff](../../docs/RELEASE.md) for that build.
+
+This directory preserves the earlier SwiftUI/SwiftPM prototype. On a configured xtool Linux host, open this directory and run:
 
 ```sh
 xtool dev
 ```
 
-For a source checkout, first run `npm ci` and `npm run build` from the repository
-root. Use a Swift/Apple SDK toolchain that supports Firebase's iOS 26 API
+From a source checkout, first run `npm ci` and `npm run build:legacy` from the repository
+root to synchronize legacy resources. Use a Swift/Apple SDK toolchain that supports Firebase's iOS 26 API
 (Swift 6.2.3+; follow current xtool toolchain requirements).
 
-The iOS package pins Firebase 12.19.3 to retain the iOS 26 hybrid API. The app
-uses Firebase's system model with no cloud fallback for private notes. An
-iPhone 13 cannot run Apple Intelligence; it can exercise manual controls,
-sharing, calendar export and configured cloud group features.
+This prototype pins Firebase 12.19.3 for the iOS 26 hybrid API. Its system-model integration requires Apple Intelligence hardware. The installed Flutter release on iPhone 13 supports shared planning and offers an optional portable model.
 
 The configured archive includes public Firebase client configuration in
 `Resources/NativeConfig.plist`; the unconfigured source archive has an empty
@@ -28,5 +25,4 @@ xtool may prefix the signed bundle ID. Register that final identifier with
 Firebase before relying on production App Check. The setup helper accepts
 `--ios-bundle-id` for that purpose.
 
-This package has not yet been built or run on the user's Linux/iPhone setup.
-That is a required verification step, not a claimed successful result.
+The device verification in the release handoff applies to the Flutter app.

@@ -36,7 +36,7 @@ The hosted macOS job has successfully compiled this app. For Linux device instal
 bash scripts/install-ios.sh
 ```
 
-The helper refreshes the compiled `.app`'s public Firebase JSON asset before `xtool install` signs and installs it over USB. Compilation still happens on the hosted Mac; Apple credentials and signing keys are not uploaded. The existing account uses free provisioning, which produces a signed identifier with an `XTL-TEAMID.` prefix. A separate development Firebase iOS app now matches the observed signed identifier. The first installation succeeded and the user confirmed the dashboard opens after trusting their development certificate in Settings. The Firebase-configured update installed successfully and real iPhone plan creation was verified. The subsequent AI capacity fix is built as v0.2.1 and awaits final on-phone verification. The helper leaves any certificate-revocation decision interactive. Mac/Xcode development signing or TestFlight remain alternatives for distribution.
+The helper refreshes the compiled `.app`'s public Firebase JSON asset before `xtool install` signs and installs it over USB. Compilation happens on the Mac runner, and Apple credentials and signing keys stay on the signing machine. The free provisioning setup uses a development Firebase registration that matches its prefixed bundle identifier. The [release handoff](RELEASE.md#tgthr-043--bird-logo-design) records the installed 0.4.3 build and later web updates.
 
 ## Existing Firebase project
 
@@ -46,7 +46,11 @@ No new backend or Firebase project is required. Public client files are read fro
 - `native/android/app/google-services.json`: existing Android client with package `app.meethalfway.mobile`.
 - `native/ios/Resources/GoogleService-Info.plist`: existing iOS client with bundle `app.meethalfway.mobile`.
 
-The synchronizer translates these into platform-specific Flutter `FirebaseOptions`. Missing platform configuration keeps that platform’s manual/sample flow usable and reports live sharing as unavailable. After Firebase CLI sign-in, `node scripts/fetch-firebase-configs.mjs` retrieves and validates existing web/Android/iOS registrations without creating or deploying anything. Pass `--ios-bundle-id SIGNED_ID` when needed. These client identifiers are public; account credentials and App Check tokens must remain private.
+The synchronizer translates these into platform-specific Flutter `FirebaseOptions`. A checkout without platform configuration supports manual and sample plans. The [live app](https://meethalfway-2026-e43ca6.web.app/) already has Firebase configured for judging.
+
+For your own Firebase project, enable anonymous Auth, create Firestore, and set up Firebase AI Logic with the Gemini Developer API and App Check. Register the apps you plan to build. If the project has all three registrations, sign in with the Firebase CLI and run `node scripts/fetch-firebase-configs.mjs --project YOUR_PROJECT_ID --ios-bundle-id SIGNED_ID`. You can also fill the web JSON using [the example config](../web/firebase-config.example.json), or download only the native SDK config you need. Set `appCheckSiteKey` to the site key from your web App Check registration. Keep account credentials and App Check debug tokens private. [Firebase AI Logic setup](https://firebase.google.com/docs/ai-logic/get-started) · [Web App Check setup](https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider)
+
+For a separate Hosting deployment, change `hosting.site` in `firebase.json` to your own Hosting site ID. Run the web build and deploy the relevant services to your project with the Firebase CLI. Firestore rules, indexes and Remote Config defaults ship in this repository.
 
 The production web App Check key is domain-restricted. Test live web AI on an allowed HTTPS origin; local debug web builds can explicitly select `--dart-define=APP_CHECK_DEBUG=true`. Debug Android/iOS builds use SDK debug providers. Normal release builds use Play Integrity / App Attest; CI's locally signed development iOS artifact explicitly opts into the debug provider with `APP_CHECK_DEBUG=true`, since Flutter device builds need AOT compilation and the current Apple account uses free provisioning. Register debug tokens privately. Do not distribute these development artifacts as production releases.
 
@@ -58,7 +62,7 @@ bash scripts/test-flutter-firebase.sh
 
 The default target is `emulator-5554`, with host `10.0.2.2`. Override `FLUTTER_TEST_DEVICE` / `FIREBASE_TEST_HOST` for another target. The wrapper starts and stops backend emulators; do not run it over an already-running emulator suite on the same ports. Android debug network policy permits cleartext only to local emulator addresses. The test passed on API 35 and wrote `app/build/integration_response_data.json`. It verifies anonymous identities, invitations, shared cards, host options, forged/stale vote rejection and unanimous confirmation. It does not establish production credentials, App Check attestation or model responses. Rebuild the normal app after testing before distributing an APK.
 
-The migration retained the core room protocol. v0.4 extends it with private profiles/devices/inboxes, bounded activity events, room/member lifecycle operations, optional venue provenance/duration and two/three-stop proposals. The eight-member cap, twelve option slots and revision-bound consensus remain. The rules/indexes are deployed; coverage for the newly added authorization paths is deferred to the later verification pass. The Remote Config template now lists `cloud_fallback_model`, and the client reads `max_group_size` (clamped to 2–8). Auth, Firestore rules/indexes and the Remote Config template were deployed during this pass.
+The v0.4 room protocol includes private profiles, devices and inboxes, bounded activity events, room and member lifecycle operations, venue provenance and duration, and two- or three-stop proposals. The service caps rooms at eight members and twelve option slots and checks votes against the current proposal revision. Auth, Firestore rules and indexes, and Remote Config are deployed. Run `npm run test:rules` for the Firestore authorization suite.
 
 An additional native connection test is explicitly gated behind `RUN_FIREBASE_LIVE_TEST=true`. It uses the configured real project and requires `FIREBASE_TEST_DEBUG_TOKEN` from a privately registered App Check token. Supply both through an ignored, permission-restricted Dart define file:
 
@@ -72,9 +76,9 @@ This test passed for Android anonymous Auth, a valid App Check token and server-
 
 ## AI consent and storage
 
-Flutter supports optional downloaded local note drafting and separately consented cloud note drafting/shortlist explanations. Manual editing never calls a model. Raw notes remain in the editor, are cleared after drafting/review/disposal, and never enter local plan storage or Firestore. Only the cloud action transmits them to Google through Firebase AI Logic. Local drafting runs through LiteRT-LM and never silently falls back to cloud. Provider data handling is governed by the configured service.
+Flutter supports Firebase device-only drafting on compatible desktop Chrome and Android devices, optional portable LiteRT models, and separately approved cloud drafts and shortlist explanations. A successful draft opens an editable review. Raw notes stay in the editor until drafting succeeds or the editor closes, and the app shares only the card the user approves. Cloud drafting sends the note to Google through Firebase AI Logic after the user approves the disclosure.
 
-The primary `cloud_model` defaults to `gemini-3.8-flash`. Temporary capacity/quota failures and timeouts can use the supported `cloud_fallback_model`, defaulting to `gemini-3.5-flash-lite`. Each attempt has a 45-second deadline and closes its HTTP client; there is at most one fallback. Verification, API configuration and region failures do not switch models. Product errors distinguish these cases from connectivity, and receipts identify the model that actually answered. Both requests stay within the same explicitly approved Google/Firebase operation.
+The primary `cloud_model` defaults to `gemini-3.5-flash-lite`. Temporary capacity or quota errors and timeouts can use the single `gemini-3.8-flash` fallback. The client bounds the Firebase connection and each model attempt, with a 30-second overall draft generation limit. Receipts identify the model that answered.
 
 Approved cards, local rooms and feedback defaults use Flutter SharedPreferences under `meet.flutter.*`. They do not automatically import the previous HTML localStorage or native preferences. Existing Firestore live rooms use the same backend, but anonymous identities are platform-installation specific; rejoin with an invitation when necessary.
 
@@ -86,9 +90,7 @@ The legacy `web/` and `native/` sources remain as reference, with `*:legacy` npm
 
 ## v0.4 activation and cost boundaries
 
-The configured database is the existing Standard `(default)` instance. Email/password Auth, the current rules/indexes and Remote Config are deployed. Review the rules and run the
-later authorization test pass before broad release. Nothing in a build deploys
-these changes.
+The hosted app uses the existing Standard `(default)` instance. Email/password Auth, Firestore rules and indexes, and Remote Config are deployed separately from the build.
 
 Local model downloads use pinned catalog revisions. Qwen3 0.6B is ~345 MB on
 ARM64 Android/iOS; Gemma 4 E2B's browser export is ~2 GB. No Hugging Face token is

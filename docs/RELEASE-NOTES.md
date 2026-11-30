@@ -4,6 +4,8 @@ TGTHR 0.4.3 (build 8)
 - Added the bird to the app header and home hero, vivid gradient navigation and green confirmation cards.
 - Replaced all app, PWA and launch icons with the original full logo and wordmark.
 - Reviewed phone/desktop screenshots and text contrast. Accounts, plans and app identities are preserved.
+- Shipped versioned web assets, faster cloud drafts with a bounded wait, an immediate draft review, and a downloadable demo intro in web updates after the native builds.
+- Published the [submission and judging guide](SUBMISSION.md) with links to the live app, AI runtime code and build instructions.
 
 Previous release notes follow.
 
@@ -33,4 +35,4 @@ TGTHR 0.4.1 (build 6)
 
 Android requires Android 11+ on ARM64. The small native model is a separate opt-in download of about 345 MB. Web local AI needs a secure WebGPU browser and its separate larger model. Manual planning is available without a model.
 
-Release checks include Flutter analysis, 38 Flutter tests and 13 Firestore authorization tests. Model inference still requires compatible hardware and a prepared model. No reservations or payments are made by this app.
+Release checks for 0.4.1 included Flutter analysis, 38 Flutter tests and 13 Firestore authorization tests. See the [final verification](VERIFICATION.md) for the current test and runtime results.

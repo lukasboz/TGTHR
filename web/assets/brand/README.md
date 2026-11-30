@@ -1,5 +1,7 @@
 # TGTHR logo assets
 
+This directory contains the source logo and bird mark. The Flutter build wrapper copies them into `app/assets/brand/`. Run `python3 scripts/render-icons.py` from the repository root to regenerate the icons and launch assets from the full logo.
+
 - `tgthr-logo.jpg`: the user-supplied original, preserved unchanged. All app icons are deterministic resized versions of this complete logo, with white safe-area padding.
 - `tgthr-bird.png`: a transparent bird variant prepared using the built-in imagegen tool for the in-app header and hero.
 

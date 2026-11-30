@@ -1,5 +1,5 @@
-# Launch Screen Assets
+# TGTHR iOS launch image
 
-You can customize the launch screen with your own desired assets by replacing the image files in this directory.
+The launch screen uses the full TGTHR logo and wordmark. Run `python3 scripts/render-icons.py` from the repository root to regenerate the launch images along with the app icons.
 
-You can also do it by opening your Flutter project's Xcode project with `open ios/Runner.xcworkspace`, selecting `Runner/Assets.xcassets` in the Project Navigator and dropping in the desired images.
+The source logo and asset notes live under [web/assets/brand](../../../../../web/assets/brand/README.md).

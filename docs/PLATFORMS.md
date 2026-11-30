@@ -50,7 +50,7 @@ on the configured Hosting domain. The packaged release includes an assetlinks fi
 
 The shared Flutter source and ARM64 LiteRT-LM runtime require a Mac/Xcode runner
 to compile. Qwen3 0.6B uses CPU; the baseline deployment target remains iOS 15.
-The existing CI job builds an unsigned development app. The source is published on `codex/complete-hybrid-experience`; the Mac CI job compiles the current implementation. See VERIFICATION.md for its result. Download its preserved `.app` tarball and use the
+The CI job builds an unsigned development app from the public source on `main`. See the [release handoff](RELEASE.md) for the exact revision and installation result of the signed phone build. Download the corresponding `.app` tarball and use
 existing `scripts/install-ios.sh` on Linux for local development signing/install.
 
 Custom-scheme invitations work without a paid domain-link entitlement. For
@@ -82,4 +82,4 @@ manifests/entitlements when changing the Hosting URL.
 
 ## Build and verification boundary
 
-The submission pass checks Flutter analysis, 38 tests, reviewed visual baselines and 13 emulator authorization tests. Release compilation and physical installation are recorded in RELEASE.md. Model-quality measurements and successful Firebase local inference still require compatible hardware; no successful model response is inferred from mocked tests or compilation. Store releases are outside the direct-install distribution selected for this submission.
+The submission pass checks Flutter analysis, 45 Flutter tests, 13 emulator authorization tests and 5 web cache tests. Desktop Chrome is the submission platform with confirmed Firebase device inference. The [verification notes](VERIFICATION.md) distinguish emulator, browser and phone evidence. The [release handoff](RELEASE.md) identifies the direct-install builds.

@@ -2,6 +2,8 @@
 
 Live app: https://meethalfway-2026-e43ca6.web.app/
 
+The [submission guide](SUBMISSION.md) provides the Devpost description, public repo and judge walkthrough. The [hosted demo intro](https://meethalfway-2026-e43ca6.web.app/demo/intro/) provides playback and MP4 and ZIP downloads for editing.
+
 ## Visible preference drafts
 
 Successful cloud or on-device drafting now immediately opens **Your preference draft**, showing the generated area, spending/travel limits, availability, interests and setting requirements. **Edit draft** returns to the controls; **Save my preferences** or **Share this card** still requires explicit approval. Closing the review leaves a visible draft summary with **Review draft** and **Edit draft** actions in the editor. Area and travel-mode controls are keyed to their generated values so they cannot keep displaying an earlier selection.
