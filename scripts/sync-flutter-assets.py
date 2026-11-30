@@ -23,8 +23,8 @@ dart += '}\n'
 (ROOT / 'app/lib/design_tokens.dart').write_text(dart, encoding='utf-8', newline='\n')
 
 config = {'web': {}, 'android': {}, 'ios': {}, 'appCheckSiteKey': '',
-          'cloudModel': 'gemini-3.8-flash',
-          'cloudFallbackModel': 'gemini-3.5-flash-lite',
+          'cloudModel': 'gemini-3.5-flash-lite',
+          'cloudFallbackModel': 'gemini-3.8-flash',
           'pushEnabled': False, 'webPushVapidKey': '',
           'publicWebUrl': 'https://meethalfway-2026-e43ca6.web.app/', 'emulator': False}
 web = ROOT / 'web/firebase-config.local.json'

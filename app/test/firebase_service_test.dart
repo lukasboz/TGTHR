@@ -17,6 +17,13 @@ class TestCloud extends FirebaseService {
   }
 }
 
+class PendingConnectionCloud extends TestCloud {
+  PendingConnectionCloud()
+    : super((_, _) async => throw StateError('Must not call the model'));
+  @override
+  Future<void> connect() => Completer<void>().future;
+}
+
 void main() {
   final data = Experience.fromJson(
     jsonDecode(File('../shared/experience.json').readAsStringSync()) as Json,
@@ -39,8 +46,8 @@ void main() {
         data,
       );
       expect(card.toJson(), data.defaultCard.toJson());
-      expect(calls, ['gemini-3.8-flash']);
-      expect(receipt.model, 'gemini-3.8-flash');
+      expect(calls, ['gemini-3.5-flash-lite']);
+      expect(receipt.model, 'gemini-3.5-flash-lite');
     },
   );
 
@@ -50,7 +57,9 @@ void main() {
       final calls = <String>[];
       final cloud = TestCloud((model, prompt) async {
         calls.add(model);
-        if (model == 'gemini-3.8-flash') throw FirebaseAIException(busyMessage);
+        if (model == 'gemini-3.5-flash-lite') {
+          throw FirebaseAIException(busyMessage);
+        }
         return cardJson;
       });
       final (_, receipt) = await cloud.extractNote(
@@ -58,8 +67,8 @@ void main() {
         data.defaultCard,
         data,
       );
-      expect(calls, ['gemini-3.8-flash', 'gemini-3.5-flash-lite']);
-      expect(receipt.model, 'gemini-3.5-flash-lite');
+      expect(calls, ['gemini-3.5-flash-lite', 'gemini-3.8-flash']);
+      expect(receipt.model, 'gemini-3.8-flash');
     },
   );
 
@@ -107,6 +116,72 @@ void main() {
     },
   );
 
+  test('web App Check plugin errors identify device verification', () async {
+    final cloud = TestCloud(
+      (_, _) async => throw FirebaseException(
+        plugin: 'app-check',
+        code: 'fetch-status-error',
+        message: 'PRIVATE_WEB_IDENTIFIER',
+      ),
+    );
+    await expectLater(
+      cloud.extractNote('Synthetic note', data.defaultCard, data),
+      throwsA(
+        isA<CloudAIException>().having(
+          (e) => e.kind,
+          'kind',
+          CloudAIError.verification,
+        ),
+      ),
+    );
+  });
+
+  testWidgets(
+    'a stalled Firebase connection ends the draft instead of spinning forever',
+    (tester) async {
+      final response = expectLater(
+        PendingConnectionCloud().extractNote(
+          'Synthetic note',
+          data.defaultCard,
+          data,
+        ),
+        throwsA(
+          isA<CloudAIException>().having(
+            (e) => e.kind,
+            'kind',
+            CloudAIError.timeout,
+          ),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 9));
+      await response;
+    },
+  );
+
+  testWidgets('unresponsive models stop after the bounded fallback attempt', (
+    tester,
+  ) async {
+    final calls = <String>[];
+    final cloud = TestCloud((model, _) {
+      calls.add(model);
+      return Completer<String>().future;
+    });
+    final response = expectLater(
+      cloud.extractNote('Synthetic note', data.defaultCard, data),
+      throwsA(
+        isA<CloudAIException>().having(
+          (e) => e.kind,
+          'kind',
+          CloudAIError.timeout,
+        ),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 13));
+    await tester.pump(const Duration(seconds: 13));
+    await response;
+    expect(calls, ['gemini-3.5-flash-lite', 'gemini-3.8-flash']);
+  });
+
   test('invalid API configuration is not retried on another model', () async {
     var calls = 0;
     final cloud = TestCloud((model, prompt) async {
@@ -128,7 +203,7 @@ void main() {
 
   test('timed-out primary request can use the fallback', () async {
     final cloud = TestCloud((model, prompt) async {
-      if (model == 'gemini-3.8-flash') {
+      if (model == 'gemini-3.5-flash-lite') {
         throw TimeoutException('Synthetic timeout');
       }
       return cardJson;
@@ -138,7 +213,7 @@ void main() {
       data.defaultCard,
       data,
     );
-    expect(receipt.model, 'gemini-3.5-flash-lite');
+    expect(receipt.model, 'gemini-3.8-flash');
   });
 
   test('shortlist explanation receipt also records the fallback', () async {
@@ -151,7 +226,9 @@ void main() {
     );
     final plans = Planner(data).rank(room.members);
     final cloud = TestCloud((model, prompt) async {
-      if (model == 'gemini-3.8-flash') throw FirebaseAIException(busyMessage);
+      if (model == 'gemini-3.5-flash-lite') {
+        throw FirebaseAIException(busyMessage);
+      }
       return jsonEncode({
         'explanations': [
           {
@@ -164,7 +241,7 @@ void main() {
     });
     final (explanations, receipt) = await cloud.explain(room, plans);
     expect(explanations.single.id, plans.first.candidate.id);
-    expect(receipt.model, 'gemini-3.5-flash-lite');
+    expect(receipt.model, 'gemini-3.8-flash');
   });
 
   test(

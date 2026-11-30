@@ -99,7 +99,11 @@ CloudAIException _cloudFailure(Object error) {
   if (error is UnsupportedUserLocation) {
     return const CloudAIException(CloudAIError.region);
   }
-  if (error is FirebaseException && error.plugin == 'firebase_app_check') {
+  if (error is FirebaseException &&
+      {
+        'firebaseappcheck',
+        'appcheck',
+      }.contains(error.plugin.toLowerCase().replaceAll(RegExp(r'[_-]'), ''))) {
     return const CloudAIException(CloudAIError.verification);
   }
   if (error is FirebaseAIException) {
@@ -133,8 +137,8 @@ class FirebaseService {
   FirebaseApp? _app;
   bool _emulatorsConnected = false;
   Future<void>? _connecting;
-  String modelName = 'gemini-3.8-flash';
-  String fallbackModelName = 'gemini-3.5-flash-lite';
+  String modelName = 'gemini-3.5-flash-lite';
+  String fallbackModelName = 'gemini-3.8-flash';
   bool explanationsEnabled = true;
   bool connected = false;
   // Firestore rules independently cap a room at eight members.
@@ -250,7 +254,7 @@ class FirebaseService {
     await rc.setConfigSettings(
       RemoteConfigSettings(
         fetchTimeout: const Duration(seconds: 4),
-        minimumFetchInterval: const Duration(hours: 1),
+        minimumFetchInterval: const Duration(minutes: 1),
       ),
     );
     await rc.setDefaults({
@@ -594,13 +598,14 @@ class FirebaseService {
     await recordActivity(room.id, 'confirmed', room.revision);
   }
 
-  Future<String> _requestModel(String selectedModel, String prompt) async {
+  Future<String> _requestModel(
+    String selectedModel,
+    String prompt, {
+    required Duration timeout,
+  }) async {
     final request = modelRequest;
     if (request != null) {
-      return request(
-        selectedModel,
-        prompt,
-      ).timeout(const Duration(seconds: 45));
+      return request(selectedModel, prompt).timeout(timeout);
     }
     final client = http.Client();
     try {
@@ -615,11 +620,14 @@ class FirebaseService {
               temperature: 0.2,
               maxOutputTokens: 1800,
               responseMimeType: 'application/json',
+              thinkingConfig: ThinkingConfig.withThinkingLevel(
+                ThinkingLevel.low,
+              ),
             ),
           );
       return (await model
                   .generateContent([Content.text(prompt)])
-                  .timeout(const Duration(seconds: 45)))
+                  .timeout(timeout))
               .text ??
           '';
     } finally {
@@ -634,7 +642,20 @@ class FirebaseService {
         'Cloud AI is unavailable in local emulator rooms. Manual preferences still work.',
       );
     }
-    await connect();
+    final watch = Stopwatch()..start();
+    Duration remaining(Duration maximum) {
+      final left = const Duration(seconds: 30) - watch.elapsed;
+      if (left <= Duration.zero) throw TimeoutException('Cloud AI deadline');
+      return left < maximum ? left : maximum;
+    }
+
+    try {
+      // Connection setup includes authentication, attestation and Remote Config.
+      // It needs a deadline too, before any model HTTP request can begin.
+      await connect().timeout(remaining(const Duration(seconds: 8)));
+    } catch (error) {
+      throw _cloudFailure(error);
+    }
     final models = {
       modelName,
       if (fallbackModelName.isNotEmpty) fallbackModelName,
@@ -642,7 +663,11 @@ class FirebaseService {
     for (var i = 0; i < models.length; i++) {
       String text;
       try {
-        text = await _requestModel(models[i], prompt);
+        text = await _requestModel(
+          models[i],
+          prompt,
+          timeout: remaining(const Duration(seconds: 12)),
+        );
       } catch (error) {
         if (i + 1 < models.length && _temporaryModelFailure(error)) continue;
         throw _cloudFailure(error);
@@ -692,7 +717,11 @@ class FirebaseService {
     PlanRoom room,
     List<RankedPlan> plans,
   ) async {
-    await connect();
+    try {
+      await connect().timeout(const Duration(seconds: 8));
+    } catch (error) {
+      throw _cloudFailure(error);
+    }
     if (!explanationsEnabled) {
       throw StateError(
         'AI explanations are temporarily unavailable. Your shortlist still works.',

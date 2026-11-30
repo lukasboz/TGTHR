@@ -61,7 +61,7 @@ if(!androidConfig.client?.some(c=>c.client_info?.android_client_info?.package_na
 const iosText=configText(firebase(['apps:sdkconfig','IOS',ios.appId]));
 if(plistValue(iosText,'BUNDLE_ID')!==bundle)throw new Error('The iOS registration does not match the requested signed bundle ID.');
 const webText=JSON.stringify({...previous,firebase:webConfig,appCheckSiteKey:previous.appCheckSiteKey??'',
-  cloudModel:previous.cloudModel??'gemini-3.8-flash',publicWebUrl:`https://${project}.web.app/`,emulator:false},null,2)+'\n';
+  cloudModel:previous.cloudModel??'gemini-3.5-flash-lite',publicWebUrl:`https://${project}.web.app/`,emulator:false},null,2)+'\n';
 for(const [relative,content] of [
   ['web/firebase-config.local.json',webText],
   ['native/android/app/google-services.json',androidText],

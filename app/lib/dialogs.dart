@@ -345,6 +345,7 @@ class _PreferencesEditorState extends State<PreferencesEditor> {
   late PreferenceCard card = widget.store.me?.card ?? widget.store.defaultCard!;
   final note = TextEditingController();
   bool working = false;
+  String? draftError;
   @override
   void dispose() {
     note.clear();
@@ -365,18 +366,29 @@ class _PreferencesEditorState extends State<PreferencesEditor> {
     if (!local && (!await cloudConsent(context, note: true) || !mounted)) {
       return;
     }
-    setState(() => working = true);
-    await perform(context, widget.store, () async {
-      final result = local
-          ? await widget.store.extractLocal(note.text, card)
-          : await widget.store.extract(note.text, card);
-      if (mounted) {
-        setState(() {
-          card = result;
-          note.clear();
-        });
-      }
-    }, message: 'Your draft is ready. Review it before sharing.');
+    setState(() {
+      working = true;
+      draftError = null;
+    });
+    await perform(
+      context,
+      widget.store,
+      () async {
+        final result = local
+            ? await widget.store.extractLocal(note.text, card)
+            : await widget.store.extract(note.text, card);
+        if (mounted) {
+          setState(() {
+            card = result;
+            note.clear();
+          });
+        }
+      },
+      message: 'Your draft is ready. Review it before sharing.',
+      onError: (error) {
+        if (mounted) setState(() => draftError = friendlyError(error));
+      },
+    );
     if (mounted) setState(() => working = false);
   }
 
@@ -484,6 +496,18 @@ class _PreferencesEditorState extends State<PreferencesEditor> {
                 working ? 'Preparing your draft…' : 'Draft with cloud AI',
               ),
             ),
+            if (working || draftError != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    draftError ?? 'Preparing your draft. Your note stays here if it fails.',
+                    key: const Key('draft-status'),
+                    style: const TextStyle(fontSize: 12, color: MH.secondary),
+                  ),
+                ),
+              ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: working

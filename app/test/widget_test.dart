@@ -14,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class RecordingCloud extends FirebaseService {
   RecordingCloud() : super({});
   int extractions = 0;
+  Object? extractionError;
   @override
   Future<(PreferenceCard, AIReceipt)> extractNote(
     String note,
@@ -21,6 +22,7 @@ class RecordingCloud extends FirebaseService {
     Experience data,
   ) async {
     extractions++;
+    if (extractionError case final error?) throw error;
     return (base, AIReceipt('Preference draft', 'test model', 1));
   }
 }
@@ -195,6 +197,41 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets(
+    'a failed cloud draft preserves the note and leaves a visible retryable error',
+    (tester) async {
+      cloud.extractionError = const CloudAIException(CloudAIError.timeout);
+      await open(tester, const Size(390, 844));
+      await tester.tap(find.byKey(const Key('nav-preferences')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('preference-note')),
+        'A quiet coffee under 20 dollars',
+      );
+      await tester.ensureVisible(find.text('Draft with cloud AI'));
+      await tester.tap(find.text('Draft with cloud AI'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Send and draft'));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      expect(store.busy, isFalse);
+      expect(
+        tester
+            .widget<TextField>(find.byKey(const Key('preference-note')))
+            .controller!
+            .text,
+        'A quiet coffee under 20 dollars',
+      );
+      expect(
+        tester.widget<Text>(find.byKey(const Key('draft-status'))).data,
+        contains('took too long'),
+      );
+      expect(find.text('Draft with cloud AI'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets(
     'sample room supports proposal, three-person voting and confirmation',
     (tester) async {

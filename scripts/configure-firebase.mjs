@@ -49,7 +49,7 @@ const ios=await ensure('IOS','TGTHR-iOS',['--bundle-id',bundle]);
 const webResult=cli(['apps:sdkconfig','WEB',web.appId,'--project',project]);
 const webConfig=typeof webResult.sdkConfig==='object'?webResult.sdkConfig:JSON.parse(typeof webResult.sdkConfig==='string'?webResult.sdkConfig:configText(webResult));
 let previous={};try{previous=JSON.parse(await readFile('web/firebase-config.local.json','utf8'));}catch{}
-await writeFile('web/firebase-config.local.json',JSON.stringify({firebase:webConfig,appCheckSiteKey:previous.appCheckSiteKey||'',cloudModel:'gemini-3.8-flash',firebaseVersion:'13.3.0',publicWebUrl:`https://${project}.web.app/`,emulator:false},null,2)+'\n');
+await writeFile('web/firebase-config.local.json',JSON.stringify({firebase:webConfig,appCheckSiteKey:previous.appCheckSiteKey||'',cloudModel:'gemini-3.5-flash-lite',firebaseVersion:'13.3.0',publicWebUrl:`https://${project}.web.app/`,emulator:false},null,2)+'\n');
 await mkdir('native/android/app',{recursive:true});
 await writeFile('native/android/app/google-services.json',configText(cli(['apps:sdkconfig','ANDROID',android.appId,'--project',project])));
 await mkdir('native/ios/Resources',{recursive:true});

@@ -6,6 +6,8 @@ The canonical Flutter app is `app/`. The implementation is published on
 [`main`](https://github.com/lukasboz/HybridAILarp).
 The web app is deployed at https://meethalfway-2026-e43ca6.web.app/.
 
+Cloud drafting now uses the verified faster `gemini-3.5-flash-lite` model first. The deployed web client bounds connection/model waits, preserves unsent notes on failure, and shows a persistent retryable error. Browser QA verified a real draft and receipt in about three seconds and recovery from deliberately stalled requests. Flutter analysis and all 42 tests pass. See [release details](RELEASE.md).
+
 Web runtime files now use content-addressed release URLs, so a returning browser cannot substitute an older cached script, font or logo. The stale-cache upgrade and offline reload were verified in Chromium while retaining account-storage and model-cache fixtures. Desktop and phone-sized web renders match the shared application design.
 
 ## Current design

@@ -8,6 +8,7 @@ Future<bool> perform(
   MeetStore store,
   Future<void> Function() action, {
   String? message,
+  void Function(Object error)? onError,
 }) async {
   if (store.busy) return false;
   store.setBusy(true);
@@ -19,6 +20,7 @@ Future<bool> perform(
     }
     return true;
   } catch (error) {
+    onError?.call(error);
     if (context.mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(friendlyError(error))));

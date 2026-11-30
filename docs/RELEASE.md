@@ -2,6 +2,14 @@
 
 Live app: https://meethalfway-2026-e43ca6.web.app/
 
+## Cloud drafting repair
+
+The deployed cloud draft flow was reproduced with a synthetic note. `gemini-3.8-flash` returned HTTP 500/high demand, followed by a successful `gemini-3.5-flash-lite` draft after about 41 seconds. Remote Config version 4 now selects Flash-Lite first, with Flash as the bounded fallback. Bundled defaults match, and the updated web client checks configuration again after one minute rather than one hour.
+
+Firebase connection setup now has an eight-second deadline, each model attempt has at most twelve seconds, and the draft generation shares a thirty-second total deadline. Low thinking reduces latency for this extraction task. Failures leave an inline error, restore the draft button, and preserve the unsent note. Web App Check errors now correctly identify device verification rather than appearing as generic model-response errors.
+
+Release `74cac53d62c2dde9` is deployed. Browser QA returned a real Flash-Lite draft in 3.34 seconds; the model receipt reported 2867 ms. Deliberately stalled model requests ended in 25.42 seconds, with the original note and a persistent retryable error. Seven live files matched the packaged build. Flutter analysis, all 42 Flutter tests, and five web-cache checks pass. Automated cloud QA used an isolated temporary registered App Check debug credential, subsequently revoked; production App Check enforcement and risk thresholds were preserved. The native installed binaries remain 0.4.3/build 8; these client deadline and error-display changes ship with their next native build.
+
 ## Web update fix
 
 The web shell now loads its Flutter runtime, images and fonts from content-addressed release URLs. Previously a returning browser could combine the current HTML with an older cached `main.dart.js` or brand asset at the same URL. Mutable Hosting files now require revalidation; immutable release assets have their own URLs. The service worker reads only its current shell cache, refreshes navigation documents, and preserves model caches when removing older app shells.

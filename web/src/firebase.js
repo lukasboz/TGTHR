@@ -30,7 +30,7 @@ export async function connectFirebase() {
     const host=location.hostname||'127.0.0.1';authSdk.connectAuthEmulator(auth,`http://${host}:9099`,{disableWarnings:true});dbSdk.connectFirestoreEmulator(db,host,8080);
   }
   await authSdk.signInAnonymously(auth);
-  let modelName=config.cloudModel||'gemini-3.8-flash';
+  let modelName=config.cloudModel||'gemini-3.5-flash-lite';
   let remoteConfig;
   if(await rcSdk.isSupported()){
     remoteConfig=rcSdk.getRemoteConfig(app);remoteConfig.defaultConfig={cloud_model:modelName,cloud_explanations_enabled:true,max_group_size:8};
