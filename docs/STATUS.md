@@ -25,14 +25,13 @@ The web app is deployed at https://meethalfway-2026-e43ca6.web.app/.
 ## Deployed and built
 
 Email/password Auth, Firestore rules/indexes, Remote Config and Flutter Hosting
-are deployed. The hosted release metadata and Android verification fingerprint
-were read back and matched the local release.
+are deployed. Ten hosted release files, including TGTHR PWA metadata and icons, were read back and matched the local release. The Android label, version and signing identity were verified.
 
 Signed Android artifacts are in `artifacts/android/`. Spark Hosting rejects APK
 files, so installable binaries are kept outside Hosting. App Distribution upload
 is prepared but requires the owner's initial console onboarding.
 
-All four clean-run CI jobs passed. The matching 0.4.1/build 6 Mac artifact was checksum-verified, signed locally and successfully installed/verified on the connected iPhone 13. Details are recorded in [release handoff](RELEASE.md). The user confirmed successful Firebase device and cloud AI drafts on the deployed desktop app. The connected iPhone 13 uses the portable local option; it does not support Apple Intelligence.
+All four clean-run CI jobs passed. The TGTHR 0.4.2/build 7 Mac artifact was checksum-verified, signed locally and successfully installed/verified on the connected iPhone 13. Firebase project/app display names and account-email sender names also read back as TGTHR. Details are recorded in [release handoff](RELEASE.md). The user confirmed successful Firebase device and cloud AI drafts on the deployed desktop app. The connected iPhone 13 uses the portable local option; it does not support Apple Intelligence.
 
 ## Human-only activation
 

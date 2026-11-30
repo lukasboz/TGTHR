@@ -1,3 +1,16 @@
+# TGTHR rename — November 30, 2026
+
+Version 0.4.2/build 7 renames the Flutter interface, browser title/splash/PWA metadata, Android/iOS install labels, legacy interfaces, app icons, invitations, exports, notification title and documentation. Firebase project/app display names and account-email sender names were changed to TGTHR and read back successfully. The underlying project/app IDs, links, calendar event UIDs, signing key and saved-data keys are preserved for compatibility.
+
+- Flutter analysis: no issues. All **38 Flutter tests** pass against reviewed TGTHR desktop and phone baselines.
+- Legacy domain/interface tests: **17 passed**, with 13 emulator-only cases skipped in that command. JavaScript syntax checks pass.
+- Android release APK and AAB: signed v0.4.2/build 7; manifest inspection confirms application label **TGTHR** and the unchanged application ID.
+- User confirmed that the previous 0.4.1 iPhone installation opened successfully after developer trust. All four TGTHR CI jobs passed in run 46473118087. The iOS artifact checksum and TGTHR display/bundle names were verified, then 0.4.2/build 7 installed and verified successfully. Ten TGTHR Hosting files matched the local release exactly. Results are recorded in RELEASE.md.
+
+Earlier release evidence follows.
+
+---
+
 # Submission release verification — November 30, 2026
 
 Source: `f7c69b6a7ae167eb50996d585e5d15591d00e785` · v0.4.1/build 6.

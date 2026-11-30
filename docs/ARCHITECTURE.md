@@ -71,3 +71,7 @@ The host rechecks aggregate eligibility and the exact schedule on confirmation.
 ## Product limits
 
 The region remains Toronto. Venue costs, hours, quietness and access are sample or host-reviewed facts. External route provenance is transparent but host submissions are not cryptographically authenticated by Security Rules. No booking or payment is performed. Native local planning and downloaded inference work offline; packaged web loads have a versioned shell cache and separate model cache. Background push needs an activated optional backend. Current authorization review is static; no new tests or device runtime checks were performed.
+
+## Product identity
+
+TGTHR is the visible brand on every client and in account emails. Registered app IDs, the Hosting domain, native bridges, saved-data keys and calendar event UIDs retain their original values so the rename updates the existing app and preserves account/plan continuity.

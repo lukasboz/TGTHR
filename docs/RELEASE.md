@@ -1,4 +1,26 @@
-# TGTHR 0.4.1 — submission release
+# TGTHR 0.4.2 — renamed release
+
+Live app: https://meethalfway-2026-e43ca6.web.app/
+
+Version 0.4.2/build 7 is released on Hosting. Ten production files, including the TGTHR manifest, app icon, shell, compiled interface and Android release metadata, were read back with HTTP 200 and exact SHA-256 matches. The Firebase project and all four registered app display names now use TGTHR. Password reset, email verification, email-change and second-factor email sender names also read back as TGTHR.
+
+Android direct-install files:
+
+- `artifacts/android/TGTHR-0.4.2+7.apk`.
+- `artifacts/android/TGTHR-0.4.2+7.aab`.
+- `artifacts/android/release.json` contains verified signatures, sizes and checksums. The APK manifest reports label TGTHR, version 0.4.2/build 7 and the original application ID.
+
+All four jobs in the [matching clean-run workflow](https://github.com/lukasboz/HybridAILarp/actions/runs/46473118087) passed. iOS artifact `15403499639` matched GitHub’s SHA-256 (`83e0587f8e5be10fe7d30d75513ca5aec57169f53e142fd922869e0804102d39`). Its `Info.plist` reports display name and bundle name **TGTHR**, version **0.4.2/build 7**, with the original app ID. **TGTHR 0.4.2/build 7 was signed locally and successfully installed and verified on the connected iPhone 13.** Current app: `artifacts/ios/Runner.app` → `v0.4.2/Runner.app`; previous artifacts remain preserved. Installation metadata is in `artifacts/ios/release-0.4.2.json`. The previous 0.4.1 iPhone app opened successfully, confirmed by the user after trusting the developer.
+
+The rename covers the Flutter interface, header/wordmark, launch/install labels, PWA metadata, icons, sample venue name, privacy/consent text, invitations, exported filenames and calendar product name, optional notification title, legacy native/web interfaces and documentation. Remaining legacy strings are registered IDs, links, data/cache keys, native bridge names and historical artifact paths. These preserve existing accounts, saved plans, signing and updates; no new Firebase project or app identity was created.
+
+Flutter analysis, all 38 Flutter tests and 17 legacy domain/interface checks pass; screenshots were reviewed at phone and desktop sizes. The local Android APK/AAB and web release compile. See [recording guide](HACKATHON.md), updated to use TGTHR throughout.
+
+The following sections preserve the earlier release handoff.
+
+---
+
+# Previous 0.4.1 submission release
 
 ## Web and Firebase
 
