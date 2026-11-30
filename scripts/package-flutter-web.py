@@ -48,5 +48,9 @@ worker = (root / 'app/web/sw.js').read_text()
 worker = worker.replace("'meethalfway-shell-development'", repr('meethalfway-shell-' + release_id))
 worker = worker.replace('const SHELL = [];', 'const SHELL = ' + json.dumps(files) + ';')
 (target / 'sw.js').write_text(worker)
+# Demo downloads are independent of the app runtime and its offline cache.
+demo = root / 'web/demo'
+if demo.is_dir():
+    shutil.copytree(demo, target / 'demo', dirs_exist_ok=True)
 print('Packaged Flutter web in dist/ for the existing Firebase Hosting configuration.')
 print('Runtime release: ' + release_base)

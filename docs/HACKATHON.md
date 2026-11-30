@@ -30,6 +30,8 @@ Record the real app first and narrate afterward. Keep roughly 320–360 spoken w
 
 On Linux, [OBS Studio](https://obsproject.com/kb/quick-start-guide) can capture the application window with a 1920×1080 canvas, 30 fps and microphone audio. Record to MKV, then use OBS File → Remux Recordings to create an MP4. The iPhone’s [built-in Screen Recording control](https://support.apple.com/guide/iphone/iph52f6e1987/ios) can capture its app clip; enable its microphone only if needed. A full desktop recording with a short phone insert is easier to follow than filming a monitor with another phone.
 
+The ready-made [five-second logo-to-home intro](https://meethalfway-2026-e43ca6.web.app/demo/intro/) has a browser preview, a compatible 1080p/30 fps MP4, a ZIP download and a matching end frame. Download the MP4 and import it into the editor; match the web recording to the final frame at 1920×1080. Its media files live in `web/demo/intro/` and are copied by the web packager without being added to the app's offline cache.
+
 ## Submit
 
 Upload the final video to YouTube with **Public** visibility. Confirm playback and the app/repository links in a signed-out browser. In Devpost, include the live URL, the public code repository, installation instructions, what was built during the contest, Firebase AI Logic’s actual local/cloud use, hardware limitations, and all team members. This repository has an open-source license. Choose the Web/Chrome or Android category only when the required Firebase local-model path has actually worked; source code and compilation alone are not inference evidence. Complete the final submission form before the deadline.
