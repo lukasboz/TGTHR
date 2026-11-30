@@ -15,6 +15,7 @@ class RecordingCloud extends FirebaseService {
   RecordingCloud() : super({});
   int extractions = 0;
   Object? extractionError;
+  PreferenceCard? draftResult;
   @override
   Future<(PreferenceCard, AIReceipt)> extractNote(
     String note,
@@ -23,7 +24,10 @@ class RecordingCloud extends FirebaseService {
   ) async {
     extractions++;
     if (extractionError case final error?) throw error;
-    return (base, AIReceipt('Preference draft', 'test model', 1));
+    return (
+      draftResult ?? base,
+      AIReceipt('Preference draft', 'test model', 1),
+    );
   }
 }
 
@@ -197,6 +201,89 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  for (final size in [
+    const Size(320, 640),
+    const Size(390, 844),
+    const Size(1440, 1000),
+  ]) {
+    testWidgets(
+      'a generated draft opens visibly and remains editable before saving at $size',
+      (tester) async {
+        final original = store.defaultCard!;
+        final area = store.data.areas.last['id'] as String;
+        cloud.draftResult = original.copyWith(
+          areaId: area,
+          mode: 'bike',
+          maxSpend: 20,
+          maxTravel: 30,
+        );
+        await open(tester, size);
+        await tester.tap(find.text('Preferences'));
+        await tester.pumpAndSettle();
+        await tester.enterText(
+          find.byKey(const Key('preference-note')),
+          'A creative afternoon under 20 dollars',
+        );
+        await tester.ensureVisible(find.text('Draft with cloud AI'));
+        await tester.tap(find.text('Draft with cloud AI'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Send and draft'));
+        await tester.pumpAndSettle();
+        final draft = find.byKey(const ValueKey('generated-draft-review'));
+        expect(draft, findsOneWidget);
+        expect(
+          find
+              .descendant(
+                of: draft,
+                matching: find.text('Your preference draft'),
+              )
+              .hitTestable(),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: draft, matching: find.text('\$20 CAD')),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: draft, matching: find.text('30 min · bike')),
+          findsOneWidget,
+        );
+        expect(store.defaultCard, same(original));
+        final edit = find.descendant(
+          of: draft,
+          matching: find.text('Edit draft'),
+        );
+        await tester.ensureVisible(edit);
+        await tester.tap(edit);
+        await tester.pumpAndSettle();
+        expect(draft, findsNothing);
+        expect(find.byKey(ValueKey('area-$area')), findsOneWidget);
+        final travel = find.byKey(const ValueKey('mode-bike'));
+        await tester.ensureVisible(travel);
+        await tester.tap(travel);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Walking').last);
+        await tester.pumpAndSettle();
+        expect(store.defaultCard, same(original));
+        await tester.ensureVisible(find.text('Review draft'));
+        await tester.tap(find.text('Review draft'));
+        await tester.pumpAndSettle();
+        expect(
+          find.descendant(of: draft, matching: find.text('30 min · walk')),
+          findsOneWidget,
+        );
+        await tester.ensureVisible(find.byKey(const Key('approve-card')));
+        await tester.tap(find.byKey(const Key('approve-card')));
+        await tester.pumpAndSettle();
+        expect(store.defaultCard!.maxSpend, 20);
+        expect(store.defaultCard!.areaId, area);
+        expect(store.defaultCard!.mode, 'walk');
+        expect(find.text('Review draft'), findsNothing);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets(
     'a failed cloud draft preserves the note and leaves a visible retryable error',
     (tester) async {

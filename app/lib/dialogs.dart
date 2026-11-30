@@ -344,7 +344,10 @@ class PreferencesEditor extends StatefulWidget {
 class _PreferencesEditorState extends State<PreferencesEditor> {
   late PreferenceCard card = widget.store.me?.card ?? widget.store.defaultCard!;
   final note = TextEditingController();
+  final draftAnchor = GlobalKey();
+  final controlsAnchor = GlobalKey();
   bool working = false;
+  bool hasDraft = false;
   String? draftError;
   @override
   void dispose() {
@@ -363,6 +366,7 @@ class _PreferencesEditorState extends State<PreferencesEditor> {
       );
       return;
     }
+    FocusManager.instance.primaryFocus?.unfocus();
     if (!local && (!await cloudConsent(context, note: true) || !mounted)) {
       return;
     }
@@ -370,7 +374,7 @@ class _PreferencesEditorState extends State<PreferencesEditor> {
       working = true;
       draftError = null;
     });
-    await perform(
+    final success = await perform(
       context,
       widget.store,
       () async {
@@ -380,16 +384,29 @@ class _PreferencesEditorState extends State<PreferencesEditor> {
         if (mounted) {
           setState(() {
             card = result;
+            hasDraft = true;
             note.clear();
           });
         }
       },
-      message: 'Your draft is ready. Review it before sharing.',
       onError: (error) {
         if (mounted) setState(() => draftError = friendlyError(error));
       },
     );
-    if (mounted) setState(() => working = false);
+    if (!mounted) return;
+    setState(() => working = false);
+    if (success) await review();
+  }
+
+  void reveal(GlobalKey anchor) {
+    final target = anchor.currentContext;
+    if (target != null) {
+      Scrollable.ensureVisible(
+        target,
+        duration: const Duration(milliseconds: 250),
+        alignment: .05,
+      );
+    }
   }
 
   Future<void> review() async {
@@ -403,9 +420,12 @@ class _PreferencesEditorState extends State<PreferencesEditor> {
     final accepted = await showDialog<bool>(
       context: context,
       builder: (context) => PlanDialog(
-        title: 'Your card, your call.',
+        key: ValueKey(
+          hasDraft ? 'generated-draft-review' : 'preference-review',
+        ),
+        title: hasDraft ? 'Your preference draft' : 'Your card, your call.',
         subtitle: widget.store.room == null
-            ? 'Save these as your preferences for future plans.'
+            ? 'Review the preferences below, then save them for future plans. You can edit anything first.'
             : 'Only the preferences below will be shared with this group. Your note is excluded.',
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -434,12 +454,21 @@ class _PreferencesEditorState extends State<PreferencesEditor> {
                     : 'Share this card',
               ),
             ),
+            const SizedBox(height: 8),
+            OutlinedButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(hasDraft ? 'Edit draft' : 'Edit preferences'),
+            ),
           ],
         ),
       ),
     );
-    // A cancelled review keeps the unsent note in the editor.
-    if (accepted != true || !mounted) return;
+    // The generated card stays in the editor until explicitly saved or shared.
+    if (!mounted) return;
+    if (accepted != true) {
+      reveal(accepted == false ? controlsAnchor : draftAnchor);
+      return;
+    }
     final success = await perform(
       context,
       widget.store,
@@ -447,6 +476,7 @@ class _PreferencesEditorState extends State<PreferencesEditor> {
       message: 'Your preferences are saved.',
     );
     if (success) {
+      if (mounted) setState(() => hasDraft = false);
       note.clear();
       widget.onSaved?.call();
     }
@@ -456,6 +486,57 @@ class _PreferencesEditorState extends State<PreferencesEditor> {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
+      if (hasDraft) ...[
+        GlassSurface(
+          key: draftAnchor,
+          color: MH.successSoft,
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                'Your preference draft',
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w600,
+                  color: MH.ink,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                '${widget.store.data.areas.firstWhere((area) => area['id'] == card.areaId)['name']} · Up to \$${card.maxSpend} CAD · ${card.maxTravel} min travel\n'
+                '${timeLabel(card.earliest)}–${timeLabel(card.latest)}',
+                style: const TextStyle(
+                  fontSize: 12,
+                  height: 1.6,
+                  color: MH.ink,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                widget.store.room == null
+                    ? 'Review and save when you’re ready.'
+                    : 'Review before sharing with your group.',
+                style: const TextStyle(fontSize: 12, color: MH.secondary),
+              ),
+              const SizedBox(height: 12),
+              ButtonRow(
+                children: [
+                  FilledButton(
+                    onPressed: working ? null : review,
+                    child: const Text('Review draft'),
+                  ),
+                  OutlinedButton(
+                    onPressed: () => reveal(controlsAnchor),
+                    child: const Text('Edit draft'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+      ],
       GlassSurface(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -538,9 +619,13 @@ class _PreferencesEditorState extends State<PreferencesEditor> {
         ),
       ),
       const SizedBox(height: 25),
-      const Eyebrow('Or make it yours with the controls'),
+      Eyebrow(
+        hasDraft ? 'Edit your draft' : 'Or make it yours with the controls',
+        key: controlsAnchor,
+      ),
       const SizedBox(height: 16),
       DropdownButtonFormField<String>(
+        key: ValueKey('area-${card.areaId}'),
         style: MH.field,
         initialValue: card.areaId,
         decoration: const InputDecoration(labelText: 'Starting neighbourhood'),
@@ -575,6 +660,7 @@ class _PreferencesEditorState extends State<PreferencesEditor> {
       ),
       const SizedBox(height: 8),
       DropdownButtonFormField<String>(
+        key: ValueKey('mode-${card.mode}'),
         style: MH.field,
         initialValue: card.mode,
         decoration: const InputDecoration(labelText: 'Getting there'),

@@ -2,6 +2,12 @@
 
 Live app: https://meethalfway-2026-e43ca6.web.app/
 
+## Visible preference drafts
+
+Successful cloud or on-device drafting now immediately opens **Your preference draft**, showing the generated area, spending/travel limits, availability, interests and setting requirements. **Edit draft** returns to the controls; **Save my preferences** or **Share this card** still requires explicit approval. Closing the review leaves a visible draft summary with **Review draft** and **Edit draft** actions in the editor. Area and travel-mode controls are keyed to their generated values so they cannot keep displaying an earlier selection.
+
+Web release `76f58716d2d21931` is deployed. All 45 Flutter tests pass, including automatic visibility, editing, reopening and explicit saving at 320×640, 390×844 and 1440×1000. Live browser screenshots of the generated review and retained preview were visually checked at desktop and phone sizes. Seven hosted files matched the packaged release. Native installed binaries are unchanged; the shared UI change is included in the next native build.
+
 ## Cloud drafting repair
 
 The deployed cloud draft flow was reproduced with a synthetic note. `gemini-3.8-flash` returned HTTP 500/high demand, followed by a successful `gemini-3.5-flash-lite` draft after about 41 seconds. Remote Config version 4 now selects Flash-Lite first, with Flash as the bounded fallback. Bundled defaults match, and the updated web client checks configuration again after one minute rather than one hour.
